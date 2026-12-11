@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-accent="vermilion">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Renoise · AI 音视频聚合创作平台</title>
+  <meta name="description" content="Renoise AI 官方聚合发现首页 — 对话/画布双模首屏、顶栏近期优惠下拉、第一时间直连全球 44+ 顶尖音视频大模型，深/浅双主题无缝切换。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./shared/design-tokens.css" />
+  <link rel="stylesheet" href="./shared/magic-bento.css" />
+  <link rel="stylesheet" href="./shared/roller-counter.css" />
+  <link rel="stylesheet" href="./shared/voice-pill.css" />
+  <link rel="stylesheet" href="./shared/card-nav.css" />
+  <link rel="stylesheet" href="./shared/animated-list.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="surface-0">
+  <!-- Full-Page Low-Contrast Halftone Reveal Interactive Backdrop -->
+  <div id="pageHalftoneBackdrop" class="page-halftone-backdrop" aria-hidden="true"></div>
+
+  <!-- Sticky Header Stack: Closable Subscription Promo Banner + Single-Row Horizontal Top Nav -->
+  <div class="site-header-stack" id="siteHeaderStack">
+    <div id="promoBanner" class="promo-banner" role="region" aria-label="限时订阅优惠">
+      <div class="container promo-banner-inner">
+        <a href="#pricing" id="promoBannerLink" class="promo-banner-main">
+          <span class="promo-live-dot" aria-hidden="true"></span>
+          <span class="promo-chip" data-i18n="promoChip">限时订阅特惠</span>
+          <span class="mono-num promo-countdown" id="promoCountdownValue" aria-label="限时倒计时">02d 14h 38m 20s</span>
+          <span class="promo-copy" data-i18n="promoCopy">Advanced 年付 2.1 折（$42/月，立省 $1,896）<span class="promo-copy-extra"> · HappyWan 首发返 105%</span></span>
+          <span class="promo-cta" data-i18n="promoCta">前往订阅 →</span>
+        </a>
+        <button type="button" id="promoBannerClose" class="promo-banner-close" aria-label="关闭订阅宣传栏">×</button>
+      </div>
+    </div>
+
+    <!-- Classic Full-Width Edge-to-Edge Horizontal Topbar + Higgsfield Hover Mega-Card + Compact Account Popover -->
+    <header class="topbar" id="siteTopbar">
+      <div class="container topbar-inner">
+        <div class="topbar-left">
+          <a href="#discover" class="brand-lockup" aria-label="Renoise 首页">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M13.3 13.7C10.7 8.4 5.9 5.3 3.4 6.6C1.6 7.6 2.6 12.9 6.4 15.2C3.9 16.9 3.6 20.8 5.9 22C8.3 23.2 11.7 19.7 13.3 16V13.7Z" fill="var(--tone-vermilion-solid)" />
+              <path d="M14.7 13.7C17.3 8.4 22.1 5.3 24.6 6.6C26.4 7.6 25.4 12.9 21.6 15.2C24.1 16.9 24.4 20.8 22.1 22C19.7 23.2 16.3 19.7 14.7 16V13.7Z" fill="currentColor" opacity="0.88" />
+              <rect x="13.4" y="8.2" width="1.2" height="11.6" rx="0.6" fill="currentColor" />
+            </svg>
+            <span class="brand-wordmark">Renoise</span>
+          </a>
+
+          <button
+            type="button"
+            id="offersNavPill"
+            class="topbar-offer-pill"
+            data-hover-card="offers"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="navHoverCard"
+          >
+            <span class="status-dot-label status-dot-label--pulse" data-status="day0" data-i18n="navOffersPill">2.1折特惠</span>
+            <span class="offer-pill-new">新</span>
+          </button>
+        </div>
+
+        <nav class="topbar-nav" id="topbarNav" aria-label="主导航">
+          <a href="#discover" class="nav-link is-active" data-nav="discover" data-i18n="navHome">首页</a>
+          <button type="button" class="nav-link" data-nav="create" data-hover-card="create" aria-haspopup="true" aria-expanded="false" aria-controls="navHoverCard" data-i18n="navCreate">创作</button>
+          <button type="button" class="nav-link" data-nav="assets" data-hover-card="assets" aria-haspopup="true" aria-expanded="false" aria-controls="navHoverCard" data-i18n="navAssets">资产管理</button>
+          <button type="button" class="nav-link" data-nav="studios" data-hover-card="studios" aria-haspopup="true" aria-expanded="false" aria-controls="navHoverCard" data-i18n="navStudios">工作室</button>
+          <button type="button" class="nav-link" data-nav="mcp" data-hover-card="mcp" aria-haspopup="true" aria-expanded="false" aria-controls="navHoverCard" data-i18n="navMcp">MCP</button>
+          <a href="#community" class="nav-link" data-nav="community" data-hover-card="community" aria-haspopup="true" aria-expanded="false" aria-controls="navHoverCard" data-i18n="navCommunity">创作者社区</a>
+          <button type="button" class="nav-link" data-nav="affiliate" data-hover-card="affiliate" aria-haspopup="true" aria-expanded="false" aria-controls="navHoverCard" data-i18n="navAffiliate">推广计划</button>
+          <button type="button" class="nav-link" data-nav="more" data-hover-card="more" aria-haspopup="true" aria-expanded="false" aria-controls="navHoverCard" data-i18n="navMore">更多</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <a href="#pricing" id="topbarCreditsBtn" class="topbar-credits-pill mono-num" title="查看套餐与通用积分账单">
+            <span class="credits-spark" aria-hidden="true">✦</span>
+            <span>14,200 ©</span>
+          </a>
+
+          <div class="account-popover-anchor">
+            <button
+              type="button"
+              id="accountMenuTrigger"
+              class="account-avatar-trigger tactile-press is-signed-in"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="accountPopover"
+              aria-label="打开账户与偏好设置"
+            >
+              <span class="account-circle-avatar" id="accountCircleAvatar">
+                <span>A</span>
+                <span class="acc-online-dot" aria-hidden="true"></span>
+              </span>
+              <span class="account-login-text" id="accountLoginText" data-i18n="navLogin" hidden>登录</span>
+            </button>
+
+            <!-- Beautified Motion-Unified Account & Settings Popover (308px, Pointer Glow + 240Hz Spring Glider) -->
+            <div id="accountPopover" class="account-popover" role="menu" aria-label="账户与偏好设置" aria-hidden="true" inert>
+              <div class="ap-glow-layer" aria-hidden="true">
+                <div class="ap-spotlight-bg"></div>
+              </div>
+              <div class="ap-border-glow" aria-hidden="true"></div>
+
+              <div class="ap-inner">
+                <!-- Signed-in Header + Hairline 2-Col KPI Strip (ZERO Card-in-Card) -->
+                <div id="accountSignedInHead" class="acc-signed-in">
+                  <div class="acc-user-row ap-stagger">
+                    <span class="acc-avatar-lg" aria-hidden="true">
+                      <span>A</span>
+                      <span class="acc-online-dot acc-online-dot--lg"></span>
+                    </span>
+                    <div class="acc-user-meta">
+                      <div class="acc-name-line">
+                        <strong class="acc-user-name">Alex Chen</strong>
+                        <span class="tonal-chip tonal-vermilion acc-plan-chip">Advanced 年付</span>
+                      </div>
+                      <span class="acc-user-email">alex@renoise.tv</span>
+                    </div>
+                  </div>
+
+                  <div class="ap-kpi-strip ap-stagger" id="accountKpiStrip">
+                    <div class="ap-kpi-cell">
+                      <span class="ap-kpi-label"><span class="acc-credits-glyph" aria-hidden="true">✦</span>通用积分</span>
+                      <strong class="mono-num ap-kpi-val" id="apCreditsValue">14,200 ©</strong>
+                    </div>
+                    <div class="ap-kpi-cell">
+                      <span class="ap-kpi-label"><span class="acc-credits-ring" aria-hidden="true">○</span>首发返还</span>
+                      <strong class="mono-num ap-kpi-val acc-cashback-val">105% 生效</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Signed-out Quick Login Header -->
+                <div id="accountSignedOutHead" class="acc-signed-out ap-stagger" hidden>
+                  <div class="acc-signed-out-copy">
+                    <strong data-i18n="accSignInTitle">登录 Renoise 账号</strong>
+                    <span data-i18n="accSignInSub">同步云端画布、作品资产与 105% 首发返还</span>
+                  </div>
+                  <button type="button" id="demoLoginBtn" class="btn-primary acc-login-cta tactile-press" data-i18n="accLoginBtn">
+                    立即登录（Alex Chen）
+                  </button>
+                </div>
+
+                <!-- Unified Vertical Menu List with 240Hz Animated-List Spring Glider -->
+                <div class="acc-menu-list" id="accountMenuList">
+                  <span class="ap-hover-glider" id="apHoverGlider" aria-hidden="true"></span>
+
+                  <button type="button" class="acc-menu-row ap-stagger" id="accProfileBtn" data-ap-row role="menuitem">
+                    <span class="acc-row-icon" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="6" r="2.8" stroke="currentColor" stroke-width="1.35"/><path d="M3.6 14.8C4.3 11.8 6.3 10.4 9 10.4C11.7 10.4 13.7 11.8 14.4 14.8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></span>
+                    <span class="acc-row-label" data-i18n="accProfile">个人主页</span>
+                    <span class="cn-link-arrow acc-row-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
+                  </button>
+
+                  <!-- Language smooth inline accordion -->
+                  <div class="acc-expand-group ap-stagger">
+                    <button type="button" class="acc-menu-row" id="accLangToggleBtn" data-ap-row aria-expanded="false" aria-controls="accLangDrawer">
+                      <span class="acc-row-icon" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.4" stroke="currentColor" stroke-width="1.35"/><path d="M2.8 9H15.2M9 2.6C10.9 4.5 11.8 6.7 11.8 9C11.8 11.3 10.9 13.5 9 15.4C7.1 13.5 6.2 11.3 6.2 9C6.2 6.7 7.1 4.5 9 2.6Z" stroke="currentColor" stroke-width="1.25"/></svg></span>
+                      <span class="acc-row-label" data-i18n="accLanguage">语言</span>
+                      <span class="acc-row-value" id="accLangCurrent">简体中文</span>
+                      <span class="acc-row-chev" aria-hidden="true">›</span>
+                    </button>
+                    <div id="accLangDrawer" class="acc-inline-drawer" aria-hidden="true" inert>
+                      <div class="acc-drawer-inner">
+                        <div class="seg-track account-seg-track" id="langTrack" role="group" aria-label="界面语言切换">
+                          <button type="button" class="seg-tab is-active" data-lang="zh">简体中文</button>
+                          <button type="button" class="seg-tab" data-lang="en">English</button>
+                          <button type="button" class="seg-tab" data-lang="ja">日本語</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Appearance smooth inline accordion -->
+                  <div class="acc-expand-group ap-stagger">
+                    <button type="button" class="acc-menu-row" id="accAppearToggleBtn" data-ap-row aria-expanded="false" aria-controls="accAppearDrawer">
+                      <span class="acc-row-icon" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.35"/><path d="M9 2.2V3.8M9 14.2V15.8M2.2 9H3.8M14.2 9H15.8M4.2 4.2L5.3 5.3M12.7 12.7L13.8 13.8M13.8 4.2L12.7 5.3M5.3 12.7L4.2 13.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+                      <span class="acc-row-label" data-i18n="accAppearance">外观</span>
+                      <span class="tonal-chip tonal-slate acc-beta-tag">Beta</span>
+                      <span class="acc-row-chev" aria-hidden="true">›</span>
+                    </button>
+                    <div id="accAppearDrawer" class="acc-inline-drawer" aria-hidden="true" inert>
+                      <div class="acc-drawer-inner">
+                        <div class="acc-appear-stack">
+                          <div class="seg-track account-seg-track" id="accountThemeTrack" role="group" aria-label="明暗主题切换">
+                            <button type="button" class="seg-tab is-active" data-set-theme="dark">☾ 深色</button>
+                            <button type="button" class="seg-tab" data-set-theme="light">☀ 浅色</button>
+                          </div>
+
+                          <div class="acc-palette-bar" id="accentSwatchGroup" role="group" aria-label="品牌强调色选择">
+                            <button type="button" class="acc-jewel-btn is-active" data-accent-opt="vermilion" aria-pressed="true" title="朱砂红">
+                              <span class="acc-jewel-ring"><span class="acc-jewel-dot" style="--swatch:#F05636"></span></span>
+                              <span>朱砂红</span>
+                            </button>
+                            <button type="button" class="acc-jewel-btn" data-accent-opt="amber" aria-pressed="false" title="琥珀金">
+                              <span class="acc-jewel-ring"><span class="acc-jewel-dot" style="--swatch:#D97706"></span></span>
+                              <span>琥珀金</span>
+                            </button>
+                            <button type="button" class="acc-jewel-btn" data-accent-opt="indigo" aria-pressed="false" title="靛蓝紫">
+                              <span class="acc-jewel-ring"><span class="acc-jewel-dot" style="--swatch:#6366F1"></span></span>
+                              <span>靛蓝紫</span>
+                            </button>
+                            <button type="button" class="acc-jewel-btn" data-accent-opt="emerald" aria-pressed="false" title="翡翠青">
+                              <span class="acc-jewel-ring"><span class="acc-jewel-dot" style="--swatch:#10B981"></span></span>
+                              <span>翡翠青</span>
+                            </button>
+                          </div>
+
+                          <label class="account-toggle-row" for="halftoneVisibleToggle">
+                            <span class="account-toggle-copy">
+                              <strong data-i18n="halftoneToggleLabel">背景点阵显影</strong>
+                            </span>
+                            <input type="checkbox" id="halftoneVisibleToggle" class="account-switch-input" checked />
+                            <span class="account-switch-track" aria-hidden="true"></span>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button type="button" class="acc-menu-row ap-stagger" id="accAffiliateBtn" data-ap-row role="menuitem">
+                    <span class="acc-row-icon" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><rect x="3" y="7.5" width="12" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.35"/><path d="M2.4 7.5H15.6V5.5C15.6 4.9 15.1 4.5 14.5 4.5H3.5C2.9 4.5 2.4 4.9 2.4 5.5V7.5ZM9 4.5V15" stroke="currentColor" stroke-width="1.3"/><path d="M9 4.5C7.6 4.5 6.4 3.6 6.4 2.7C6.4 2 7 1.6 7.7 1.9C8.4 2.2 9 3.5 9 4.5ZM9 4.5C10.4 4.5 11.6 3.6 11.6 2.7C11.6 2 11 1.6 10.3 1.9C9.6 2.2 9 3.5 9 4.5Z" stroke="currentColor" stroke-width="1.2"/></svg></span>
+                    <span class="acc-row-label" data-i18n="accAffiliate">推广计划</span>
+                    <span class="cn-link-arrow acc-row-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
+                  </button>
+
+                  <button type="button" class="acc-menu-row ap-stagger" id="accCommunityBtn" data-ap-row role="menuitem">
+                    <span class="acc-row-icon" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><circle cx="7" cy="6.4" r="2.3" stroke="currentColor" stroke-width="1.3"/><path d="M2.6 14.4C3.1 12 4.8 10.8 7 10.8C9.2 10.8 10.9 12 11.4 14.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12.6" cy="7.2" r="1.8" stroke="currentColor" stroke-width="1.25"/><path d="M12.2 11.2C13.8 11.4 15 12.4 15.4 14.2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></span>
+                    <span class="acc-row-label" data-i18n="accCommunity">加入社区</span>
+                    <span class="cn-link-arrow acc-row-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
+                  </button>
+
+                  <div id="accountLogoutBlock" class="ap-logout-group ap-stagger">
+                    <div class="acc-divider" role="separator"></div>
+                    <button type="button" id="demoLogoutBtn" class="acc-menu-row acc-logout-row" data-ap-row role="menuitem">
+                      <span class="acc-row-icon" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M7.2 3H4.6C3.7 3 3 3.7 3 4.6V13.4C3 14.3 3.7 15 4.6 15H7.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M11.6 12.2L15 9L11.6 5.8M14.8 9H7.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="acc-row-label" data-i18n="accLogout">退出账号</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            class="mobile-menu-btn"
+            aria-label="展开导航菜单"
+            aria-expanded="false"
+            aria-controls="mobileNavDrawer"
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hover-Triggered Floating Rounded Mega-Card (Higgsfield Image 1 Style) -->
+      <div id="navHoverCard" class="nav-hover-card" role="region" aria-label="快捷功能导航卡片" aria-hidden="true" inert>
+        <!-- CARD 1: 创作 (create) -->
+        <div class="nhc-panel" data-card-id="create">
+          <div class="nhc-tiles nhc-tiles-3">
+            <button type="button" class="nhc-tile" data-nhc-modality="image">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none"/><path d="M4.5 17.5L9.8 12.5L13.5 15.8L16.5 13L19.5 16.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">图片创作</strong>
+              <span class="nhc-tile-sub">Seedream 5.5 · 透明 PNG · 8K</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-modality="video">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-vermilion" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5.5" width="13.5" height="13" rx="2.6"/><path d="M16.5 10L21 7.3V16.7L16.5 14" stroke-linejoin="round"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">视频创作</strong>
+              <span class="nhc-tile-sub">HappyWan 45s · MAGI-2 · SD2.5</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-modality="audio">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 14V10M9 17.5V6.5M13 15.5V8.5M17 19V5M20.5 13.5V10.5"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">音频创作</strong>
+              <span class="nhc-tile-sub">Seed Audio 1.5 · 30+ 语种分轨</span>
+            </button>
+          </div>
+
+          <div class="nhc-links-section">
+            <span class="nhc-section-label">快捷工作流</span>
+            <div class="nhc-links-grid">
+              <button type="button" class="nhc-link-item" data-nhc-action="canvas"><span class="nhc-mini-glyph">◈</span><span>无限画布创作</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-cap="cutting"><span class="nhc-mini-glyph">✂</span><span>Cutting Room 精剪</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-modality="agent"><span class="nhc-mini-glyph">✦</span><span>导演模式分镜</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-action="remix"><span class="nhc-mini-glyph">↻</span><span>视频复刻 / 重拍</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-cap="skills"><span class="nhc-mini-glyph">⚡</span><span>Skills 大师工作流</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-action="avatar"><span class="nhc-mini-glyph">◉</span><span>数字人口播</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+            </div>
+          </div>
+
+          <button type="button" class="nhc-bottom-bar" data-nhc-model="happywan">
+            <span class="tonal-chip tonal-emerald">首发</span>
+            <span class="nhc-bottom-text">HappyWan 45s 导演视频 · 首发窗口返还 105% 积分</span>
+            <span class="nhc-bottom-cta">立即试用 ›</span>
+          </button>
+        </div>
+
+        <!-- CARD 2: 资产管理 (assets) -->
+        <div class="nhc-panel" data-card-id="assets">
+          <div class="nhc-tiles nhc-tiles-4">
+            <button type="button" class="nhc-tile" data-nhc-action="community">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-vermilion" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M10 9L15.5 12L10 15V9Z" fill="currentColor" stroke="none"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">我的作品</strong>
+              <span class="nhc-tile-sub">24 条已生成</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-cap="canvas2">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.2"/><path d="M5.5 19.2C6.4 15.8 8.8 14 12 14C15.2 14 17.6 15.8 18.5 19.2" stroke-linecap="round"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">主体角色库</strong>
+              <span class="nhc-tile-sub">70 参考图锁脸</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-action="canvas">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5.5" cy="12" r="2.2"/><circle cx="18.5" cy="6.5" r="2.2"/><circle cx="18.5" cy="17.5" r="2.2"/><path d="M7.6 11.1L16.3 7.4M7.6 12.9L16.3 16.6"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">画布项目</strong>
+              <span class="nhc-tile-sub">3 个进行中</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-cap="tvc">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7.5L12 3.5L20 7.5V16.5L12 20.5L4 16.5V7.5Z"/><path d="M4 7.5L12 11.5L20 7.5M12 11.5V20.5"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">商用素材库</strong>
+              <span class="nhc-tile-sub">4K 无水印</span>
+            </button>
+          </div>
+
+          <button type="button" class="nhc-bottom-bar" data-nhc-action="canvas">
+            <span class="tonal-chip tonal-indigo">云端资产</span>
+            <span class="nhc-bottom-text">所有参考图、角色三视图与工程文件跨端自动同步</span>
+            <span class="nhc-bottom-cta">打开画布 ›</span>
+          </button>
+        </div>
+
+        <!-- CARD 3: 工作室 (studios) -->
+        <div class="nhc-panel" data-card-id="studios">
+          <div class="nhc-tiles nhc-tiles-5">
+            <button type="button" class="nhc-tile" data-nhc-cap="motion">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-vermilion" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17C8 17 9.5 7 14 7C17 7 17.5 13 20 13" stroke-linecap="round"/><circle cx="14" cy="7" r="2" fill="currentColor" stroke="none"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">动效工坊</strong>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-cap="skills">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8.5H20V18.5C20 19.3 19.3 20 18.5 20H5.5C4.7 20 4 19.3 4 18.5V8.5Z"/><path d="M4 8.5L6.8 4H20L17.2 8.5M10 4L7.8 8.5M14.8 4L12.6 8.5" stroke-linejoin="round"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">短剧工作室</strong>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-cap="tvc">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9H18L19.2 19.5H4.8L6 9Z"/><path d="M9 9V7A3 3 0 0 1 15 7V9"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">商业广告</strong>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-model="seedance-25-flash">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 3.5 14.7 9 20.8 9.8 16.3 14 17.4 20 12 17 6.6 20 7.7 14 3.2 9.8 9.3 9 12 3.5" stroke-linejoin="round"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">TVC 大片</strong>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-cap="canvas2">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4L14.5 9.5L20 12L14.5 14.5L12 20L9.5 14.5L4 12L9.5 9.5L12 4Z" stroke-linejoin="round"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">动漫番剧</strong>
+            </button>
+          </div>
+
+          <div class="nhc-links-section">
+            <span class="nhc-section-label">垂直工坊入口</span>
+            <div class="nhc-links-grid">
+              <button type="button" class="nhc-link-item" data-nhc-action="avatar"><span class="nhc-mini-glyph">◉</span><span>数字人口播棚</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-cap="skills"><span class="nhc-mini-glyph">✦</span><span>剧本拆镜导演</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-cap="tvc"><span class="nhc-mini-glyph">▣</span><span>产品精拍棚</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-model="seed-audio-15"><span class="nhc-mini-glyph">♫</span><span>声画同译棚</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-action="remix"><span class="nhc-mini-glyph">↻</span><span>一键视频复刻</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-cap="cutting"><span class="nhc-mini-glyph">✂</span><span>Cutting Room 剪辑</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+            </div>
+          </div>
+
+          <button type="button" class="nhc-bottom-bar" data-nhc-cap="cutting">
+            <span class="tonal-chip tonal-vermilion">工作室</span>
+            <span class="nhc-bottom-text">垂直影视制作流，一键载入官方预设节点</span>
+            <span class="nhc-bottom-cta">查看主推功能 ›</span>
+          </button>
+        </div>
+
+        <!-- CARD 4: 创作者社区 (community) -->
+        <div class="nhc-panel" data-card-id="community">
+          <div class="nhc-tiles nhc-tiles-4">
+            <button type="button" class="nhc-tile" data-nhc-action="community">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-vermilion" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M10 9.5L15 12L10 14.5V9.5Z" fill="currentColor" stroke="none"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">开源片场</strong>
+              <span class="nhc-tile-sub">精选展映</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-action="creatorModal">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4H17V10A5 5 0 0 1 7 10V4Z"/><path d="M7 6H4.5A2.5 2.5 0 0 0 7 10.5M17 6H19.5A2.5 2.5 0 0 1 17 10.5M12 15V20M8.5 20H15.5" stroke-linecap="round"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">Contra 大赛</strong>
+              <span class="nhc-tile-sub">$8,500 奖池</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-action="trends">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17L10 11L14 14.5L20 7"/><path d="M15 7H20V12"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">热门趋势预测</strong>
+              <span class="nhc-tile-sub">72h 爆款风向</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-action="upload">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7.5 9.5L12 5L16.5 9.5"/><path d="M4.5 18.5H19.5"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">投稿参赛</strong>
+              <span class="nhc-tile-sub">拉起上传窗</span>
+            </button>
+          </div>
+
+          <button type="button" class="nhc-bottom-bar" data-nhc-action="upload">
+            <span class="tonal-chip tonal-amber">大赛</span>
+            <span class="nhc-bottom-text">Renoise × Contra 全球创作赛征稿中，冠军独享 $5,000</span>
+            <span class="nhc-bottom-cta">立即投稿 ›</span>
+          </button>
+        </div>
+
+        <!-- CARD 5: 推广计划 (affiliate) -->
+        <div class="nhc-panel" data-card-id="affiliate">
+          <div class="nhc-tiles nhc-tiles-3">
+            <button type="button" class="nhc-tile" data-nhc-action="affiliateModal">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-emerald mono-num">20%</span>
+              </div>
+              <strong class="nhc-tile-title">个人推广 · 20%</strong>
+              <span class="nhc-tile-sub">首单现金 / 积分返佣</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-action="affiliateModal">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-amber mono-num">25%</span>
+              </div>
+              <strong class="nhc-tile-title">KOL 主理人 · 25%</strong>
+              <span class="nhc-tile-sub">专属 2.1 折口令</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-action="affiliateModal">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-vermilion mono-num">30%</span>
+              </div>
+              <strong class="nhc-tile-title">机构 MCN · 30%</strong>
+              <span class="nhc-tile-sub">长期阶梯分成</span>
+            </button>
+          </div>
+
+          <button type="button" class="nhc-bottom-bar" data-nhc-copy-affiliate="true">
+            <span class="tonal-chip tonal-emerald">邀请链接</span>
+            <span class="nhc-bottom-text mono-num">https://renoise.tv/invite/creator-2026</span>
+            <span class="nhc-bottom-cta" id="nhcCopyAffCta">一键复制 ›</span>
+          </button>
+        </div>
+
+        <!-- CARD 6: MCP 开放协议 (mcp — Dedicated Topbar Hover Card) -->
+        <div class="nhc-panel" data-card-id="mcp" data-nhc-panel="mcp">
+          <div class="nhc-tiles nhc-tiles-4">
+            <button type="button" class="nhc-tile" data-nhc-action="mcpModal">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-vermilion" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4V20M4 12H20M6.3 6.3L17.7 17.7M17.7 6.3L6.3 17.7"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">Claude Code</strong>
+              <span class="nhc-tile-sub">Anthropic CLI · 一键接入</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-action="mcpModal">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4L19 19L12 15.5L5 19L12 4Z" stroke-linejoin="round"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">Antigravity</strong>
+              <span class="nhc-tile-sub">Google DeepMind · 原生直连</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-action="mcpModal">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 3.5 20 8 20 16 12 20.5 4 16 4 8 12 3.5"/><path d="M12 12L20 8M12 12V20.5M12 12L4 8"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">Codex</strong>
+              <span class="nhc-tile-sub">OpenAI Agent · 命令行接入</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-copy-mcp="true">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-dark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8L4 12L8 16M16 8L20 12L16 16M13.5 6.5L10.5 17.5"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">任意 Agent</strong>
+              <span class="nhc-tile-sub">标准 MCP SSE / HTTP 通用</span>
+            </button>
+          </div>
+
+          <div class="nhc-links-section">
+            <span class="nhc-section-label">MCP 可调用工具集</span>
+            <div class="nhc-links-grid">
+              <button type="button" class="nhc-link-item" data-nhc-modality="video"><span class="nhc-mini-glyph">▶</span><span>文生视频 / 首尾帧工具</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-modality="image"><span class="nhc-mini-glyph">▣</span><span>图像精编与透明通道工具</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-modality="audio"><span class="nhc-mini-glyph">♫</span><span>Seed Audio 1.5 分轨工具</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-cap="canvas2"><span class="nhc-mini-glyph">◈</span><span>资产与项目查询接口</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-copy-mcp-json="true"><span class="nhc-mini-glyph">{}</span><span>复制 mcp_config.json</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-action="mcpModal"><span class="nhc-mini-glyph">✦</span><span>打开 MCP 接入详情</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+            </div>
+          </div>
+
+          <button type="button" class="nhc-bottom-bar" data-nhc-copy-mcp="true">
+            <span class="tonal-chip tonal-emerald">免费开放</span>
+            <span class="nhc-bottom-text mono-num">https://renoise.tv/api/public/mcp · 直连 44+ 音视频大模型</span>
+            <span class="nhc-bottom-cta" id="nhcCopyMcpCta">复制端点 ›</span>
+          </button>
+        </div>
+
+        <!-- CARD 7: 更多 (more — Focused Platform, Pricing & Ecosystem) -->
+        <div class="nhc-panel" data-card-id="more" data-nhc-panel="more">
+          <div class="nhc-tiles nhc-tiles-4">
+            <button type="button" class="nhc-tile" data-nhc-action="pricing">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-vermilion mono-num">$16</span>
+              </div>
+              <strong class="nhc-tile-title">透明定价</strong>
+              <span class="nhc-tile-sub">按秒 / 按张无加价</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-switch="offers">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-amber mono-num">2.1折</span>
+              </div>
+              <strong class="nhc-tile-title">近期特惠</strong>
+              <span class="nhc-tile-sub">Advanced 立省 $1,896</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-offer="unlimited">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-emerald mono-num">7天</span>
+              </div>
+              <strong class="nhc-tile-title">每月 7 天无限</strong>
+              <span class="nhc-tile-sub">H3 / 2.0 Mini / 5.0 Pro</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-cap="skills">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14H12L11 21L19 10H12L13 3Z"/></svg></span>
+              </div>
+              <strong class="nhc-tile-title">Skills 大师</strong>
+              <span class="nhc-tile-sub">48+ 专家级工作流</span>
+            </button>
+          </div>
+
+          <div class="nhc-links-section">
+            <span class="nhc-section-label">平台与服务</span>
+            <div class="nhc-links-grid">
+              <button type="button" class="nhc-link-item" data-nhc-action="creatorModal"><span class="nhc-mini-glyph">★</span><span>创作者扶持计划</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-action="trends"><span class="nhc-mini-glyph">↗</span><span>热门趋势预测</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-action="enterprise"><span class="nhc-mini-glyph">◆</span><span>企业独享集群</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+              <button type="button" class="nhc-link-item" data-nhc-action="mcpModal"><span class="nhc-mini-glyph">&lt;/&gt;</span><span>API 与开发文档</span><span class="cn-link-arrow" aria-hidden="true"><svg class="cn-link-arrow__icon cn-link-arrow__icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg><svg class="cn-link-arrow__icon cn-link-arrow__icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+            </div>
+          </div>
+
+          <button type="button" class="nhc-bottom-bar" data-nhc-action="pricing">
+            <span class="tonal-chip tonal-vermilion">年付 2.1 折</span>
+            <span class="nhc-bottom-text">Advanced 年付 2.1 折 · 立省 $1,896</span>
+            <span class="nhc-bottom-cta">查看定价 ›</span>
+          </button>
+        </div>
+
+        <!-- CARD 7: 2.1折特惠 (offers — From Left #offersNavPill) -->
+        <div class="nhc-panel" data-card-id="offers">
+          <div class="nhc-offers-head">
+            <span class="status-dot-label status-dot-label--pulse" data-status="day0">Renoise 当期限时权益 · 全站算力直降</span>
+            <div class="offers-countdown">
+              <span class="countdown-label">本期倒计时</span>
+              <strong class="mono-num countdown-value" id="offersCountdownValue">02d 14h 38m 20s</strong>
+            </div>
+          </div>
+
+          <div class="nhc-tiles nhc-tiles-4">
+            <button type="button" class="nhc-tile" data-nhc-offer="happywan">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-emerald mono-num">105%</span>
+              </div>
+              <strong class="nhc-tile-title">HappyWan 返105%</strong>
+              <span class="nhc-tile-sub">45s 长镜净零成本</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-offer="annual">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-vermilion mono-num">2.1折</span>
+              </div>
+              <strong class="nhc-tile-title">Advanced 年付</strong>
+              <span class="nhc-tile-sub">$42/月 · 省 $1,896</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-offer="unlimited">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-indigo mono-num">7天</span>
+              </div>
+              <strong class="nhc-tile-title">每月 7 天无限</strong>
+              <span class="nhc-tile-sub">H3 / 2.0 Mini / 5.0</span>
+            </button>
+            <button type="button" class="nhc-tile" data-nhc-offer="sd25">
+              <div class="nhc-tile-box">
+                <span class="nhc-icon-badge nhc-badge-amber mono-num">2×</span>
+              </div>
+              <strong class="nhc-tile-title">SD2.5 Flash 特价</strong>
+              <span class="nhc-tile-sub">4K 商业 $0.048/s</span>
+            </button>
+          </div>
+
+          <button type="button" class="nhc-bottom-bar" data-nhc-offer="annual">
+            <span class="tonal-chip tonal-vermilion">限时特惠</span>
+            <span class="nhc-bottom-text">Advanced 年付立省 $1,896 · 通用积分全站无加价</span>
+            <span class="nhc-bottom-cta">前往订阅 ›</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Top-Anchored Drawer (<= 920px, Synced to Exact 8-Item Nav Order) -->
+      <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-hidden="true" inert>
+        <div class="container mobile-drawer-inner">
+          <div class="mobile-drawer-links">
+            <a href="#discover" class="mobile-nav-item" data-mobile-close>首页</a>
+            <button type="button" class="mobile-nav-item" id="mobileCreateTrigger">创作</button>
+            <button type="button" class="mobile-nav-item" id="mobileAssetsTrigger">资产管理</button>
+            <button type="button" class="mobile-nav-item" id="mobileStudiosTrigger">工作室</button>
+            <button type="button" class="mobile-nav-item" id="mobileMcpTrigger">MCP</button>
+            <a href="#community" class="mobile-nav-item" data-mobile-close>创作者社区</a>
+            <button type="button" class="mobile-nav-item" id="mobileAffiliateTrigger">推广计划</button>
+            <a href="#pricing" class="mobile-nav-item" data-mobile-close>更多 · 透明定价</a>
+          </div>
+          <div class="mobile-drawer-foot">
+            <button type="button" class="btn-subtle btn-xs" id="mobileOpenOffersBtn">● 2.1折特惠</button>
+            <button type="button" class="btn-primary btn-xs" id="mobileOpenAccountBtn">账户 · 语言与外观</button>
+          </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="mainContent">
+    <!-- =========================================================
+         HERO: CENTERED "对话创作 | 画布创作" STAGE + COMPACT DAY-0 SPOTLIGHT
+         (Ref Images 1, 2, 3 — Pure Centered Dialog/Canvas, ZERO 44/56 Workbench)
+         ========================================================= -->
+    <section id="discover" class="hero-section">
+      <div class="container">
+        <!-- Seamless Borderless Hero Stage Over Full-Page Halftone Reveal -->
+        <div class="hero-creation-band" id="heroCreationBand">
+          <div class="hero-creation-inner">
+            <div class="hero-greeting-head">
+              <span class="status-dot-label status-dot-label--pulse" data-status="day0" data-i18n="heroBadge">Day-0 同步接入全球 44+ 音视频大模型</span>
+              <h1 class="hero-greeting" data-i18n="heroGreeting">你好，今天想要创作什么？</h1>
+              <div class="seg-track hero-mode-track" id="heroModeTrack" role="tablist" aria-label="创作入口模式">
+                <button type="button" class="seg-tab is-active" role="tab" aria-selected="true" data-hero-mode="dialog" data-i18n="modeDialog">对话创作</button>
+                <button type="button" class="seg-tab" role="tab" aria-selected="false" data-hero-mode="canvas" data-i18n="modeCanvas">画布创作</button>
+              </div>
+            </div>
+
+            <!-- WipeSwap Container Switching Between Dialog View & Canvas View -->
+            <div id="heroCreationStage" class="hero-creation-stage">
+              <!-- VIEW A: 对话创作 (Single Flat Hairline Dialog Box + Pointer Glow + 5 Bespoke Popovers + Voice Pill) -->
+              <div id="heroDialogView" class="hero-dialog-wrap">
+                <form id="heroDialogForm" class="hero-dialog hairline-panel" novalidate>
+                  <div class="dialog-glow-layer" aria-hidden="true">
+                    <div class="dialog-spotlight-bg"></div>
+                  </div>
+                  <div class="dialog-border-glow" aria-hidden="true"></div>
+
+                  <div class="dialog-input-row">
+                    <label class="ref-drop-slot hairline-slot tactile-press" for="dialogRefInput" title="上传参考图">
+                      <input type="file" id="dialogRefInput" accept="image/*" hidden />
+                      <img id="dialogRefPreview" alt="已选参考图" hidden />
+                      <span class="ref-slot-empty" id="dialogRefGlyph" aria-hidden="true">
+                        <span class="ref-plus">＋</span>
+                        <span class="ref-caption">参考图</span>
+                      </span>
+                    </label>
+
+                    <div class="dialog-editor-col">
+                      <label for="dialogPromptInput" class="sr-only">输入你的创作指令</label>
+                      <textarea
+                        id="dialogPromptInput"
+                        class="dialog-textarea"
+                        rows="4"
+                        placeholder="上传参考图、输入文字或 @ 主体，一句话描述你想生成的画面、短片或配音…"
+                      ></textarea>
+                      <div class="dialog-micro-hint" id="dialogMicroHint">按 <kbd>Tab</kbd> 填入示例</div>
+                    </div>
+                  </div>
+
+                  <!-- Single-Line Inline Footer inside Dialog (ZERO Native <select>, 5 Bespoke Popovers) -->
+                  <div class="dialog-footer-bar">
+                    <div class="dialog-inline-tools">
+                      <!-- 1. Modality glide-select -->
+                      <div class="glide-anchor" data-glide="modality">
+                        <button type="button" id="modalityTrigger" class="inline-tool-btn inline-tool-primary tactile-press" aria-haspopup="listbox" aria-expanded="false" aria-controls="modalityPopover">
+                          <span class="inline-svg-icon" id="modalityIconSlot" aria-hidden="true">
+                            <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M11 6.5L14 4.8V11.2L11 9.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                          </span>
+                          <span id="modalityTriggerLabel">视频生成</span>
+                          <span class="caret-glyph" aria-hidden="true">▾</span>
+                        </button>
+                        <div id="modalityPopover" class="glide-popover" role="listbox" aria-label="选择创作类型" aria-hidden="true" inert>
+                          <button type="button" class="glide-option is-selected" role="option" aria-selected="true" data-modality-opt="video">
+                            <span class="glide-opt-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M11 6.5L14 4.8V11.2L11 9.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+                            <span class="glide-opt-text"><strong>视频生成</strong><span>45s 电影长镜 · 首尾帧与运镜</span></span>
+                            <span class="glide-check" aria-hidden="true">✓</span>
+                          </button>
+                          <button type="button" class="glide-option" role="option" aria-selected="false" data-modality-opt="image">
+                            <span class="glide-opt-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><rect x="2.2" y="2.6" width="11.6" height="10.8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><circle cx="5.8" cy="6" r="1.1" fill="currentColor"/><path d="M3.2 12L6.8 8.6L9.4 10.8L11.4 9.1L13.2 11.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            <span class="glide-opt-text"><strong>图片生成</strong><span>像素精编 · 原生透明 PNG</span></span>
+                            <span class="glide-check" aria-hidden="true">✓</span>
+                          </button>
+                          <button type="button" class="glide-option" role="option" aria-selected="false" data-modality-opt="agent">
+                            <span class="glide-opt-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 2.2L9.5 6.2L13.6 7.6L9.5 9L8 13.2L6.5 9L2.4 7.6L6.5 6.2L8 2.2Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg></span>
+                            <span class="glide-opt-text"><strong>Agent 导演</strong><span>自动拆镜与多模态编排</span></span>
+                            <span class="glide-check" aria-hidden="true">✓</span>
+                          </button>
+                          <button type="button" class="glide-option" role="option" aria-selected="false" data-modality-opt="audio">
+                            <span class="glide-opt-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 9.5V6.5M6 12V4M9 10.5V5.5M12 13V3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+                            <span class="glide-opt-text"><strong>音频配乐</strong><span>30+ 语种配音与原混音分轨</span></span>
+                            <span class="glide-check" aria-hidden="true">✓</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <span class="inline-sep" aria-hidden="true"></span>
+
+                      <!-- 2. Model glide-select -->
+                      <div class="glide-anchor" data-glide="model">
+                        <button type="button" id="modelTrigger" class="inline-tool-btn inline-tool-model tactile-press" aria-haspopup="listbox" aria-expanded="false" aria-controls="modelPopover">
+                          <span class="status-dot-label" data-status="day0" id="modelTriggerDot">HappyWan</span>
+                          <span class="caret-glyph" aria-hidden="true">▾</span>
+                        </button>
+                        <div id="modelPopover" class="glide-popover glide-popover-wide" role="listbox" aria-label="选择生成模型" aria-hidden="true" inert>
+                          <button type="button" class="glide-option is-selected" role="option" aria-selected="true" data-model-opt="happywan">
+                            <span class="glide-opt-text"><strong>HappyWan</strong><span>45s 长镜 · 70 参考图 · 返 105%</span></span>
+                            <span class="glide-opt-price mono-num">24 ©/条</span>
+                            <span class="glide-check" aria-hidden="true">✓</span>
+                          </button>
+                          <button type="button" class="glide-option" role="option" aria-selected="false" data-model-opt="magi-2">
+                            <span class="glide-opt-text"><strong>MAGI-2</strong><span>1080p · 30s 自回归物理引擎</span></span>
+                            <span class="glide-opt-price mono-num">44 ©/条</span>
+                            <span class="glide-check" aria-hidden="true">✓</span>
+                          </button>
+                          <button type="button" class="glide-option" role="option" aria-selected="false" data-model-opt="seedance-25-flash">
+                            <span class="glide-opt-text"><strong>Seedance 2.5 Flash</strong><span>2× 极速 · 4K 商业微距运镜</span></span>
+                            <span class="glide-opt-price mono-num">36 ©/条</span>
+                            <span class="glide-check" aria-hidden="true">✓</span>
+                          </button>
+                          <button type="button" class="glide-option" role="option" aria-selected="false" data-model-opt="seedream-55">
+                            <span class="glide-opt-text"><strong>Seedream 5.5</strong><span>像素级精编 · 原生透明 PNG</span></span>
+                            <span class="glide-opt-price mono-num">7 ©/张</span>
+                            <span class="glide-check" aria-hidden="true">✓</span>
+                          </button>
+                          <button type="button" class="glide-option" role="option" aria-selected="false" data-model-opt="seed-audio-15">
+                            <span class="glide-opt-text"><strong>Seed Audio 1.5</strong><span>30+ 语种情感配音与多轨分离</span></span>
+                            <span class="glide-opt-price mono-num">28 ©/段</span>
+                            <span class="glide-check" aria-hidden="true">✓</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <span class="inline-sep" aria-hidden="true"></span>
+
+                      <!-- 3. Spec glide-select (Aspect + Quality Sliding Segments) -->
+                      <div class="glide-anchor" data-glide="spec">
+                        <button type="button" id="specTrigger" class="inline-tool-btn mono-num tactile-press" aria-haspopup="dialog" aria-expanded="false" aria-controls="specPopover">
+                          <span id="specTriggerLabel">16:9 · 1080p</span>
+                          <span class="caret-glyph" aria-hidden="true">▾</span>
+                        </button>
+                        <div id="specPopover" class="glide-popover glide-popover-spec" role="dialog" aria-label="输出画幅与画质" aria-hidden="true" inert>
+                          <div class="spec-pop-group">
+                            <span class="spec-pop-label">画面比例</span>
+                            <div class="seg-track spec-seg-track" id="specAspectTrack">
+                              <button type="button" class="seg-tab is-active" data-spec-aspect="16:9">16:9</button>
+                              <button type="button" class="seg-tab" data-spec-aspect="9:16">9:16</button>
+                              <button type="button" class="seg-tab" data-spec-aspect="1:1">1:1</button>
+                              <button type="button" class="seg-tab" data-spec-aspect="2.39:1">2.39:1</button>
+                            </div>
+                          </div>
+                          <div class="spec-pop-group">
+                            <span class="spec-pop-label">输出画质</span>
+                            <div class="seg-track spec-seg-track" id="specQualityTrack">
+                              <button type="button" class="seg-tab is-active" data-spec-quality="1080p">1080p 标准</button>
+                              <button type="button" class="seg-tab" data-spec-quality="4K">4K 超清</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- 4. Style Preset glide-select -->
+                      <div class="glide-anchor" data-glide="style">
+                        <button type="button" id="styleTrigger" class="inline-tool-btn tactile-press" aria-haspopup="listbox" aria-expanded="false" aria-controls="stylePopover">
+                          <span id="styleTriggerLabel">效果预设</span>
+                          <span class="caret-glyph" aria-hidden="true">▾</span>
+                        </button>
+                        <div id="stylePopover" class="glide-popover" role="listbox" aria-label="选择效果预设" aria-hidden="true" inert>
+                          <button type="button" class="glide-option is-selected" role="option" aria-selected="true" data-style-opt="">
+                            <span class="glide-opt-text"><strong>自然默认</strong><span>忠实遵循原始提示词光线</span></span>
+                            <span class="glide-check" aria-hidden="true">✓</span>
+                          </button>
+                          <button type="button" class="glide-option" role="option" aria-selected="false" data-style-opt="35mm 柯达胶片">
+                            <span class="glide-opt-text"><strong>35mm 柯达胶片</strong><span>细腻胶片颗粒与柔和暗部高光</span></span>
+                            <span class="glide-check" aria-hidden="true">✓</span>
+                          </button>
+                          <button type="button" class="glide-option" role="option" aria-selected="false" data-style-opt="新海诚黄昏光影">
+                            <span class="glide-opt-text"><strong>新海诚黄昏光影</strong><span>通透积雨云与暖紫霞光折射</span></span>
+                            <span class="glide-check" aria-hidden="true">✓</span>
+                          </button>
+                          <button type="button" class="glide-option" role="option" aria-selected="false" data-style-opt="黑金商业棚拍">
+                            <span class="glide-opt-text"><strong>黑金商业棚拍</strong><span>高定暗调镜面与锐利轮廓光</span></span>
+                            <span class="glide-check" aria-hidden="true">✓</span>
+                          </button>
+                          <button type="button" class="glide-option" role="option" aria-selected="false" data-style-opt="现代水墨武侠">
+                            <span class="glide-opt-text"><strong>现代水墨武侠</strong><span>宣纸飞白留白与动态墨韵粒子</span></span>
+                            <span class="glide-check" aria-hidden="true">✓</span>
+                          </button>
+                          <button type="button" class="glide-option" role="option" aria-selected="false" data-style-opt="赛博霓虹雨夜">
+                            <span class="glide-opt-text"><strong>赛博霓虹雨夜</strong><span>湿润沥青倒影与变形镜头眩光</span></span>
+                            <span class="glide-check" aria-hidden="true">✓</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- 5. @ Subject Reference glide-select -->
+                      <div class="glide-anchor" data-glide="mention">
+                        <button type="button" id="mentionTrigger" class="inline-tool-btn tactile-press" aria-haspopup="listbox" aria-expanded="false" aria-controls="mentionPopover">
+                          <span>@ 主体</span>
+                          <span class="caret-glyph" aria-hidden="true">▾</span>
+                        </button>
+                        <div id="mentionPopover" class="glide-popover glide-popover-wide" role="listbox" aria-label="插入复用主体" aria-hidden="true" inert>
+                          <button type="button" class="glide-option" role="option" aria-selected="false" data-mention-opt="@主角林岚">
+                            <span class="glide-opt-text"><strong>@主角林岚</strong><span>70 视角人脸与服装强一致锁定</span></span>
+                            <span class="tonal-chip tonal-slate">角色</span>
+                          </button>
+                          <button type="button" class="glide-option" role="option" aria-selected="false" data-mention-opt="@黑金香水瓶">
+                            <span class="glide-opt-text"><strong>@黑金香水瓶</strong><span>3D 白底包装与 Logo 零畸变</span></span>
+                            <span class="tonal-chip tonal-amber">商品</span>
+                          </button>
+                          <button type="button" class="glide-option" role="option" aria-selected="false" data-mention-opt="@银色概念跑车">
+                            <span class="glide-opt-text"><strong>@银色概念跑车</strong><span>拉丝金属与玻璃折射材质锚定</span></span>
+                            <span class="tonal-chip tonal-indigo">载具</span>
+                          </button>
+                          <button type="button" class="glide-option" role="option" aria-selected="false" data-mention-opt="@柯基阿橘">
+                            <span class="glide-opt-text"><strong>@柯基阿橘</strong><span>蓬松毛发动态与表情连贯模型</span></span>
+                            <span class="tonal-chip tonal-emerald">萌宠</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="dialog-submit-group">
+                      <div class="dialog-unit-price tabular-nums" title="当前模型单次估算单价">
+                        <span class="price-spark" aria-hidden="true">✦</span>
+                        <strong id="dialogUnitCost">24 ©/条</strong>
+                        <span class="unit-strike" id="dialogStrikeCost">32 ©/条</span>
+                      </div>
+                      <div id="dialogVoiceSlot" class="dialog-voice-slot"></div>
+                      <span class="is-disabled-host" id="dialogSendHost">
+                        <button type="submit" id="dialogSendBtn" class="btn-send tactile-press" aria-label="发送创作指令" disabled>↑</button>
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Concise Inline Generation Progress Strip (Shown on submit) -->
+                  <div id="dialogProgressStrip" class="dialog-progress-strip" hidden>
+                    <div class="dialog-progress-meta">
+                      <span class="status-dot-label status-dot-label--pulse" data-status="day0" id="dialogProgressLabel">正在连接 HappyWan 推理节点…</span>
+                      <span class="mono-num" id="dialogProgressPct">0%</span>
+                    </div>
+                    <div class="dialog-progress-track">
+                      <div class="dialog-progress-fill" id="dialogProgressFill"></div>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- Single Clean Horizontal Row: Renoise Core Feature Shortcuts -->
+                <div class="skill-chips-row" aria-label="Renoise 核心功能快捷入口">
+                  <button type="button" class="skill-chip tactile-press" data-feature-chip="cutting">
+                    <span class="feature-chip-icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3.2" width="5" height="3.2" rx="0.8" stroke="currentColor" stroke-width="1.25"/><rect x="8.8" y="3.2" width="5.2" height="3.2" rx="0.8" stroke="currentColor" stroke-width="1.25"/><rect x="4" y="9.2" width="9.8" height="3.2" rx="0.8" stroke="currentColor" stroke-width="1.25"/></svg>
+                    </span>
+                    <span>Cutting Room 剪辑</span>
+                    <span class="tonal-chip tonal-emerald">New</span>
+                  </button>
+                  <button type="button" class="skill-chip tactile-press" data-feature-chip="mcp">
+                    <span class="feature-chip-icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.25"/><path d="M8 2.2V5.6M8 10.4V13.8M2.2 8H5.6M10.4 8H13.8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+                    </span>
+                    <span>Renoise MCP</span>
+                  </button>
+                  <button type="button" class="skill-chip tactile-press" data-feature-chip="canvas">
+                    <span class="feature-chip-icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none"><circle cx="3.4" cy="8" r="1.6" stroke="currentColor" stroke-width="1.25"/><circle cx="12.6" cy="4.2" r="1.6" stroke="currentColor" stroke-width="1.25"/><circle cx="12.6" cy="11.8" r="1.6" stroke="currentColor" stroke-width="1.25"/><path d="M5 7.3L11 4.9M5 8.7L11 11.1" stroke="currentColor" stroke-width="1.15"/></svg>
+                    </span>
+                    <span>无限画布</span>
+                  </button>
+                  <button type="button" class="skill-chip tactile-press" data-feature-chip="director">
+                    <span class="feature-chip-icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none"><path d="M2.5 5.4H13.5V12.4C13.5 13 13 13.5 12.4 13.5H3.6C3 13.5 2.5 13 2.5 12.4V5.4Z" stroke="currentColor" stroke-width="1.25"/><path d="M2.5 5.4L4.6 2.5H13.5L11.4 5.4M6.8 2.5L5.2 5.4M10.2 2.5L8.6 5.4" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span>导演模式</span>
+                  </button>
+                  <button type="button" class="skill-chip tactile-press" data-feature-chip="remix">
+                    <span class="feature-chip-icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none"><path d="M12.8 5.2A5.2 5.2 0 0 0 3.5 4.8M3.2 10.8A5.2 5.2 0 0 0 12.5 11.2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/><path d="M12.8 2.8V5.4H10.2M3.2 13.2V10.6H5.8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span>视频复刻</span>
+                  </button>
+                  <button type="button" class="skill-chip tactile-press" data-feature-chip="reshoot">
+                    <span class="feature-chip-icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none"><rect x="2.2" y="3.8" width="11.6" height="8.4" rx="1.6" stroke="currentColor" stroke-width="1.25"/><circle cx="8" cy="8" r="2.1" stroke="currentColor" stroke-width="1.25"/></svg>
+                    </span>
+                    <span>视频重拍</span>
+                  </button>
+                  <button type="button" class="skill-chip tactile-press" data-feature-chip="avatar">
+                    <span class="feature-chip-icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5.4" r="2.3" stroke="currentColor" stroke-width="1.25"/><path d="M3.4 13.2C3.8 10.7 5.6 9.5 8 9.5C10.4 9.5 12.2 10.7 12.6 13.2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+                    </span>
+                    <span>数字人口播</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- VIEW B: 画布创作 (Quick-Start Bar + 4 Hairline Living Canvas Cards) -->
+              <div id="heroCanvasView" class="hero-canvas-wrap" hidden>
+                <form id="canvasQuickForm" class="canvas-quick-bar hairline-panel" novalidate>
+                  <span class="canvas-quick-icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none"><circle cx="3.2" cy="8" r="1.7" stroke="currentColor" stroke-width="1.3"/><circle cx="12.8" cy="4.2" r="1.7" stroke="currentColor" stroke-width="1.3"/><circle cx="12.8" cy="11.8" r="1.7" stroke="currentColor" stroke-width="1.3"/><path d="M4.9 7.3L11.1 4.9M4.9 8.7L11.1 11.1" stroke="currentColor" stroke-width="1.2"/></svg>
+                  </span>
+                  <label for="canvasQuickInput" class="sr-only">输入多镜节点画布指令</label>
+                  <input
+                    type="text"
+                    id="canvasQuickInput"
+                    class="canvas-quick-input"
+                    placeholder="描述多镜工作流，一键生成节点画布（如：角色三视图 → 6 镜视频 → 自动配乐）…"
+                    autocomplete="off"
+                  />
+                  <span class="is-disabled-host" id="canvasQuickHost">
+                    <button type="submit" id="canvasQuickSubmitBtn" class="btn-primary btn-xs tactile-press" disabled>新建画布</button>
+                  </span>
+                </form>
+
+                <div class="canvas-cards-grid">
+                  <button type="button" class="canvas-card canvas-card-new tactile-press" id="createNewCanvasBtn">
+                    <span class="canvas-new-plus" aria-hidden="true">＋</span>
+                    <strong>新建无限画布</strong>
+                    <span>空白节点工作流</span>
+                  </button>
+
+                  <article class="canvas-card" data-canvas-open="极速追逐分镜板" tabindex="0" role="button">
+                    <div class="canvas-thumb">
+                      <img src="./assets/community-chase.png" alt="极速追逐分镜板" loading="lazy" />
+                      <span class="canvas-node-badge mono-num">
+                        <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="3" cy="7" r="1.4" fill="currentColor"/><circle cx="11" cy="4" r="1.4" fill="currentColor"/><circle cx="11" cy="10" r="1.4" fill="currentColor"/><path d="M4.4 6.5L9.6 4.5M4.4 7.5L9.6 9.5" stroke="currentColor" stroke-width="1.1"/></svg>
+                        3 节点 · 45s
+                      </span>
+                    </div>
+                    <div class="canvas-card-meta">
+                      <div class="canvas-title-row">
+                        <strong>极速追逐分镜板</strong>
+                        <span class="mono-num">2 天前</span>
+                      </div>
+                      <span class="canvas-action-line">MAGI-2 · 12 镜节点流 ↗</span>
+                    </div>
+                  </article>
+
+                  <article class="canvas-card" data-canvas-open="动态字效与精剪工程" tabindex="0" role="button">
+                    <div class="canvas-thumb">
+                      <img src="./assets/studio-motion.png" alt="动态字效与精剪工程" loading="lazy" />
+                      <span class="canvas-node-badge mono-num">
+                        <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="1.8" y="3" width="4.4" height="2.4" rx="0.6" fill="currentColor"/><rect x="7.4" y="3" width="4.8" height="2.4" rx="0.6" fill="currentColor" opacity="0.65"/><rect x="3.5" y="8.2" width="8.5" height="2.4" rx="0.6" fill="currentColor" opacity="0.85"/></svg>
+                        多轨精剪 · 4K
+                      </span>
+                    </div>
+                    <div class="canvas-card-meta">
+                      <div class="canvas-title-row">
+                        <strong>动态字效与精剪工程</strong>
+                        <span class="mono-num">5 天前</span>
+                      </div>
+                      <span class="canvas-action-line">Cutting Room · 多轨模板 ↗</span>
+                    </div>
+                  </article>
+
+                  <article class="canvas-card" data-canvas-open="商品微距精绘节点流" tabindex="0" role="button">
+                    <div class="canvas-thumb">
+                      <img src="./assets/model-seedream.png" alt="商品微距精绘节点流" loading="lazy" />
+                      <span class="canvas-node-badge mono-num">
+                        <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="2" y="2" width="4" height="4" fill="currentColor"/><rect x="8" y="2" width="4" height="4" fill="currentColor" opacity="0.35"/><rect x="2" y="8" width="4" height="4" fill="currentColor" opacity="0.35"/><rect x="8" y="8" width="4" height="4" fill="currentColor"/></svg>
+                        透明通道 · 8K
+                      </span>
+                    </div>
+                    <div class="canvas-card-meta">
+                      <div class="canvas-title-row">
+                        <strong>商品微距精绘节点流</strong>
+                        <span class="mono-num">12 天前</span>
+                      </div>
+                      <span class="canvas-action-line">Seedream 5.5 · 透明通道 ↗</span>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="canvas-footer-row">
+                  <span class="status-dot-label" data-status="slate">支持 70 参考素材并发节点编排与实时预览</span>
+                  <button type="button" class="btn-inline-clear" id="viewAllCanvasBtn">查看所有画布 →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dedicated Day-0 新模型首发接入 Module (Real Looping Model Teaser Videos) -->
+        <div class="spotlight-module">
+          <div class="spotlight-module-head">
+            <div class="spotlight-module-left">
+              <span class="spotlight-kicker mono-num">NEW MODELS</span>
+              <h2 class="spotlight-module-title" data-i18n="spotlightModuleTitle">新模型首发接入</h2>
+              <span class="status-dot-label status-dot-label--pulse" data-status="day0" data-i18n="spotlightModuleSub">第一时间同步全球 SOTA 引擎</span>
+            </div>
+            <a href="#pricing" class="spotlight-all-link" data-i18n="spotlightAllLink">查看全部模型单价 →</a>
+          </div>
+
+          <div class="spotlight-stage theme-dark is-playing" id="spotlightStage">
+            <video
+              id="spotlightVideo"
+              class="spotlight-video"
+              src="./assets/videos/trailer-happywan.mp4"
+              poster="./assets/hero-cinema.png"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              aria-label="HappyWan 预告视频"
+            ></video>
+            <div class="spotlight-scrim" aria-hidden="true"></div>
+
+            <div class="spotlight-top-bar">
+              <div class="spotlight-status-row">
+                <span class="status-dot-label status-dot-label--pulse" data-status="day0" id="spotlightDot">HappyWan · Day-0 首发</span>
+                <span class="tonal-chip tonal-emerald" id="spotlightChip">返还 105% 积分</span>
+                <span class="spotlight-trailer-pill mono-num" id="spotlightTrailerBadge">预告视频 · HD</span>
+              </div>
+              <div class="spotlight-steppers">
+                <span class="spotlight-index mono-num" id="spotlightIndex">01 / 05</span>
+                <button type="button" class="stage-btn tactile-press" id="spotlightPlayToggle" aria-label="暂停或播放预告视频">⏸</button>
+                <button type="button" class="stage-btn tactile-press" id="spotlightPrevBtn" aria-label="上一个首发模型" disabled>←</button>
+                <button type="button" class="stage-btn tactile-press" id="spotlightNextBtn" aria-label="下一个首发模型">→</button>
+              </div>
+            </div>
+
+            <div class="spotlight-bottom">
+              <div class="spotlight-copy-row">
+                <div class="spotlight-copy">
+                  <h3 class="spotlight-title" id="spotlightTitle">HappyWan 首发上线 · 45 秒电影级多镜连贯叙事</h3>
+                  <p class="spotlight-sub" id="spotlightSub">70 张参考图强一致控制 · 首发窗口返还 105% 积分 · $0.036/s 起</p>
+                </div>
+                <div class="spotlight-cta-group">
+                  <button type="button" class="stage-try-btn tactile-press" id="spotlightTryBtn" data-i18n="spotlightTry">立即试用此模型</button>
+                  <button type="button" class="stage-watch-btn tactile-press" id="spotlightWatchBtn">
+                    <span aria-hidden="true">▶</span>
+                    <span id="spotlightWatchLabel" data-i18n="spotlightWatch">观看样片</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="spotlight-tabs-bar">
+                <div class="spotlight-tabs" id="spotlightTabs" role="tablist" aria-label="Day-0 首发模型聚焦">
+                  <button type="button" class="spot-tab is-active" role="tab" aria-selected="true" data-spot-idx="0">HappyWan · 返105%</button>
+                  <button type="button" class="spot-tab" role="tab" aria-selected="false" data-spot-idx="1">MAGI-2 · 1080p</button>
+                  <button type="button" class="spot-tab" role="tab" aria-selected="false" data-spot-idx="2">Seedance 2.5 · 2× 4K</button>
+                  <button type="button" class="spot-tab" role="tab" aria-selected="false" data-spot-idx="3">Seedream 5.5 · 透明PNG</button>
+                  <button type="button" class="spot-tab" role="tab" aria-selected="false" data-spot-idx="4">Seed Audio 1.5 · 30+语种</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="spotlight-progress-bar" aria-hidden="true">
+              <div class="spotlight-progress-fill" id="spotlightProgressFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 01: 核心功能与版本更新（Flagship Features & Updates Magic Bento）
+         ========================================================= -->
+    <section id="capabilities" class="section-band">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-index mono-num">01</span>
+            <h2 class="section-title" data-i18n="sec01Title">核心功能与版本更新</h2>
+            <span class="status-dot-label status-dot-label--pulse" data-status="day0" data-i18n="sec01Sub">Cutting Room · Skills 大师 · 动效创作与重磅上新</span>
+          </div>
+          <span class="tonal-chip tonal-vermilion" data-i18n="sec01Chip">v2.6 新功能上线</span>
+        </div>
+
+        <div id="capabilityMagicBento" class="cap-magic-bento-host" aria-label="核心功能与版本更新魔法便当盒"></div>
+
+        <div class="cap-preview hairline-panel" id="capabilityPreview" aria-live="polite">
+          <!-- Populated & wipeSwapped by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 02: 社区创作者发现流（Homepage Centerpiece）
+         ========================================================= -->
+    <section id="community" class="section-band">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-index mono-num">02</span>
+            <h2 class="section-title" data-i18n="sec02Title">社区创作者发现流</h2>
+            <span class="status-dot-label" data-status="amber" data-i18n="sec02Sub">Renoise × Contra $8,500 大赛展映</span>
+          </div>
+
+          <div class="community-actions">
+            <button type="button" class="winner-jump tactile-press" data-open-video="silicon">
+              <span class="status-dot-label" data-status="amber">一等奖 SILICON LOVE · $5,000</span>
+            </button>
+            <button type="button" class="winner-jump tactile-press" data-open-video="chase">
+              <span class="status-dot-label" data-status="slate">二等奖 YOU CAN'T CATCH ME · $2,500</span>
+            </button>
+            <button type="button" id="openUploadModalBtn" class="btn-primary tactile-press" data-i18n="sec02Upload">＋ 上传视频</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="seg-track" id="communityFilterTrack" role="tablist" aria-label="社区发现流分类">
+            <button type="button" class="seg-tab is-active" role="tab" aria-selected="true" data-cat="all">精选</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cat="award">大赛获奖</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cat="film">电影短片</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cat="ad">产品广告</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cat="anime">动漫番剧</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cat="creative">创意整活</button>
+          </div>
+          <span class="section-count tabular-nums" id="communityCountLabel">8 部作品</span>
+        </div>
+
+        <div id="communityGrid" class="community-grid" aria-live="polite">
+          <!-- Populated & FLIP-animated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 03: 热门趋势预测（Animated List + Real Looping Trend Preview Videos）
+         ========================================================= -->
+    <section id="trends" class="section-band">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-index mono-num">03</span>
+            <h2 class="section-title" data-i18n="sec03Title">热门趋势预测</h2>
+            <span class="status-dot-label status-dot-label--pulse" data-status="day0" data-i18n="sec03Sub">未来 72h 爆款视频预测 · 实时捕捉上升内容赛道</span>
+          </div>
+          <span class="section-count tabular-nums" id="trendsSummaryCount">12 个上升趋势</span>
+        </div>
+
+        <div class="radar-toolbar">
+          <div class="search-field hairline-slot">
+            <span class="search-glyph" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="trendSearchInput"
+              class="search-input"
+              placeholder="检索上升内容趋势（奢品微距 / 赛博短剧 / 水墨国风 / 萌宠卡点）"
+              aria-label="检索热门趋势"
+            />
+          </div>
+
+          <div class="seg-track" id="trendFilterTrack" role="tablist" aria-label="热门趋势赛道筛选">
+            <button type="button" class="seg-tab is-active" role="tab" aria-selected="true" data-filter="all">全部 <span class="tab-num tabular-nums">12</span></button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-filter="surging">飙升中 <span class="tab-num tabular-nums">5</span></button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-filter="commerce">商业广告 <span class="tab-num tabular-nums">3</span></button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-filter="drama">剧情短片 <span class="tab-num tabular-nums">4</span></button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-filter="guofeng">创意国风 <span class="tab-num tabular-nums">3</span></button>
+          </div>
+        </div>
+
+        <!-- Master-Detail Showcase: React Bits Animated List (12 Viral Trends) + Looping Trend Video Inspector -->
+        <div class="trends-split">
+          <div class="trends-list-col">
+            <div id="trendsAnimatedList" class="trends-animated-list" aria-label="未来 72 小时爆款趋势预测列表"></div>
+            <div id="trendsEmptyState" class="radar-empty" hidden>未匹配到对应趋势，试试搜索 奢品 / 水墨 / 赛博 / 跑酷</div>
+          </div>
+
+          <aside id="trendInspector" class="trend-inspector hairline-panel" aria-live="polite">
+            <div class="trend-inspector-media theme-dark">
+              <video
+                id="trendInspectorVideo"
+                class="trend-inspector-video"
+                src="./assets/videos/trend-luxury.mp4"
+                poster="./assets/community-luxury.png"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <div class="radar-inspector-scrim" aria-hidden="true"></div>
+              <div class="radar-inspector-media-bar">
+                <span class="trend-score-pill mono-num" id="trendInspectorScore">预测爆款指数 98/100</span>
+                <span class="trend-velocity-pill mono-num" id="trendInspectorVelocity">72h 热度 +420%</span>
+              </div>
+            </div>
+
+            <div class="radar-inspector-body">
+              <div class="radar-inspector-head">
+                <div class="trend-head-copy">
+                  <div class="trend-rank-line">
+                    <span class="mono-num trend-inspector-rank" id="trendInspectorRank">#01</span>
+                    <span class="tonal-chip tonal-vermilion" id="trendInspectorTag">商业广告 · 飙升</span>
+                  </div>
+                  <h3 class="radar-inspector-name" id="trendInspectorTitle">黑金微距液态奢品广告</h3>
+                </div>
+                <svg class="trend-sparkline" id="trendSparklineSvg" viewBox="0 0 76 32" fill="none" aria-hidden="true">
+                  <path id="trendSparklineArea" d="M2 28 L18 24 L34 20 L50 13 L64 7 L74 3 L74 31 L2 31 Z" fill="var(--tone-vermilion-bg)" />
+                  <path id="trendSparklineLine" d="M2 28 L18 24 L34 20 L50 13 L64 7 L74 3" stroke="var(--tone-vermilion-solid)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle id="trendSparklineEnd" cx="74" cy="3" r="2.6" fill="var(--tone-vermilion-solid)" />
+                </svg>
+              </div>
+
+              <p class="radar-inspector-spec" id="trendInspectorHook">前 2 秒暗镜高光液态缠绕破冰，极简黑白金强反差瞬间拉高电商停留与点击转化。</p>
+
+              <div class="radar-inspector-tiers">
+                <div class="inspector-tier">
+                  <span>预测完播率</span>
+                  <strong class="mono-num" id="trendMetricRetention">84%</strong>
+                </div>
+                <div class="inspector-tier">
+                  <span>黄金片长</span>
+                  <strong class="mono-num" id="trendMetricLength">15s · 9:16</strong>
+                </div>
+                <div class="inspector-tier inspector-tier-adv">
+                  <span>推荐模型</span>
+                  <strong id="trendMetricModel">Seedance 2.5 Flash</strong>
+                </div>
+              </div>
+
+              <button type="button" id="trendInspectorApplyBtn" class="btn-primary radar-inspector-cta tactile-press">
+                一键套用此趋势提示词 →
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 04: 透明定价与模型单价
+         ========================================================= -->
+    <section id="pricing" class="section-band">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-index mono-num">04</span>
+            <h2 class="section-title" data-i18n="sec04Title">透明定价</h2>
+            <span class="status-dot-label" data-status="emerald" data-i18n="sec04Sub">全站通用积分 · 无隐藏加价</span>
+          </div>
+
+          <div class="pricing-controls">
+            <div class="seg-track" id="pricingTypeTrack" role="tablist" aria-label="计费方式">
+              <button type="button" class="seg-tab is-active" role="tab" aria-selected="true" data-ptype="subscription">订阅</button>
+              <button type="button" class="seg-tab" role="tab" aria-selected="false" data-ptype="credits">积分包</button>
+              <button type="button" class="seg-tab" role="tab" aria-selected="false" data-ptype="enterprise">企业版</button>
+            </div>
+
+            <div class="seg-track" id="billingTrack" role="group" aria-label="年付与月付切换">
+              <button type="button" class="seg-tab is-active" data-billing="annual">年付 <span class="tab-discount">2.1折</span></button>
+              <button type="button" class="seg-tab" data-billing="monthly">月付</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="pricingPanelSubscription" class="pricing-matrix hairline-panel">
+          <article class="tier-col" data-spotlight>
+            <div class="tier-head">
+              <div class="tier-title-row">
+                <h3>Starter</h3>
+                <span class="tier-tag">个人启航</span>
+              </div>
+              <div class="tier-price-row" data-plan="starter">
+                <span class="price-figure tabular-nums" data-price-val>$16</span>
+                <span class="price-unit">/月</span>
+                <span class="price-strike tabular-nums" data-price-strike>$20</span>
+              </div>
+              <div class="tier-note tabular-nums" data-price-note>年付 $192 · 省 $48</div>
+            </div>
+
+            <div class="tier-quota tabular-nums">
+              <span class="quota-label">月度额度</span>
+              <strong>1,200 © + 200 © 赠</strong>
+            </div>
+
+            <ul class="tier-list">
+              <li>Day-0 直连 44+ 音视频模型</li>
+              <li>2 路并发 · 4K 图像 / 1080p 视频</li>
+              <li>无水印全商用授权</li>
+              <li>社区作品提示词一键同款</li>
+            </ul>
+
+            <button type="button" class="btn-subtle tier-cta tactile-press" data-select-plan="Starter">选择 Starter</button>
+          </article>
+
+          <article class="tier-col" data-spotlight>
+            <div class="tier-head">
+              <div class="tier-title-row">
+                <h3>Standard</h3>
+                <span class="tier-tag">专业创作者</span>
+              </div>
+              <div class="tier-price-row" data-plan="standard">
+                <span class="price-figure tabular-nums" data-price-val>$36</span>
+                <span class="price-unit">/月</span>
+                <span class="price-strike tabular-nums" data-price-strike>$60</span>
+              </div>
+              <div class="tier-note tabular-nums" data-price-note>首年 $432 · 省 $288</div>
+            </div>
+
+            <div class="tier-quota tabular-nums">
+              <span class="quota-label">月度额度</span>
+              <strong>3,600 © + 600 © 赠</strong>
+            </div>
+
+            <ul class="tier-list">
+              <li>优先算力队列 · 4 路并发渲染</li>
+              <li>4K 商业级视频直出</li>
+              <li>五大垂直工作室 + 30+ 语种口播</li>
+              <li>无限画布 + MCP 原生接口</li>
+            </ul>
+
+            <button type="button" class="btn-subtle tier-cta tactile-press" data-select-plan="Standard">选择 Standard</button>
+          </article>
+
+          <article class="tier-col tier-col-featured" data-spotlight>
+            <div class="tier-head">
+              <div class="tier-title-row">
+                <h3>Advanced</h3>
+                <span class="tonal-chip tonal-vermilion">最划算 · 79% OFF</span>
+              </div>
+              <div class="tier-price-row" data-plan="advanced">
+                <span class="price-figure price-figure-accent tabular-nums" data-price-val>$42</span>
+                <span class="price-unit">/月</span>
+                <span class="price-strike tabular-nums" data-price-strike>$200</span>
+              </div>
+              <div class="tier-note tier-note-accent tabular-nums" data-price-note>首年 $504 · 立省 $1,896</div>
+            </div>
+
+            <div class="tier-quota tabular-nums">
+              <span class="quota-label">月度额度</span>
+              <strong>14,000 © + 4,000 © 赠</strong>
+            </div>
+
+            <div class="tier-status-stack">
+              <span class="status-dot-label" data-status="day0">HappyWan 返还 105% 积分</span>
+              <span class="status-dot-label" data-status="emerald">每月 7 天无限生成（H3 / 2.0 Mini / 5.0 Pro）</span>
+              <span class="status-dot-label" data-status="audio">Cutting Room 专业剪辑限时免费</span>
+            </div>
+
+            <ul class="tier-list">
+              <li>12 路极速并发 + 8K Re Banana 3 通道</li>
+              <li>70 参考图项目与商业素材库全开</li>
+            </ul>
+
+            <button type="button" class="btn-primary tier-cta tactile-press" data-select-plan="Advanced">升级 Advanced</button>
+          </article>
+        </div>
+
+        <div id="pricingPanelCredits" class="pricing-matrix hairline-panel" hidden>
+          <article class="tier-col" data-spotlight>
+            <div class="tier-head">
+              <div class="tier-title-row">
+                <h3>轻享补给包</h3>
+                <span class="tier-tag">永久有效</span>
+              </div>
+              <div class="tier-price-row">
+                <span class="price-figure tabular-nums">$19</span>
+                <span class="price-unit">/次</span>
+              </div>
+              <div class="tier-note tabular-nums">$0.0127 / 积分 · 永不过期</div>
+            </div>
+            <div class="tier-quota tabular-nums">
+              <span class="quota-label">到账额度</span>
+              <strong>1,500 © 通用积分</strong>
+            </div>
+            <ul class="tier-list">
+              <li>全站 44+ 模型与 Day-0 首发通用</li>
+              <li>与订阅余额自动叠加使用</li>
+            </ul>
+            <button type="button" class="btn-subtle tier-cta tactile-press" data-select-plan="轻享补给包">立即加购</button>
+          </article>
+
+          <article class="tier-col tier-col-featured" data-spotlight>
+            <div class="tier-head">
+              <div class="tier-title-row">
+                <h3>创作加速包</h3>
+                <span class="tonal-chip tonal-vermilion">赠 16%</span>
+              </div>
+              <div class="tier-price-row">
+                <span class="price-figure price-figure-accent tabular-nums">$59</span>
+                <span class="price-unit">/次</span>
+              </div>
+              <div class="tier-note tier-note-accent tabular-nums">共得 5,800 © · 赠送 800 ©</div>
+            </div>
+            <div class="tier-quota tabular-nums">
+              <span class="quota-label">到账额度</span>
+              <strong>5,000 © + 800 © 赠</strong>
+            </div>
+            <ul class="tier-list">
+              <li>优先推理队列 + 4K 无水印交付</li>
+              <li>HappyWan 首发同享 105% 积分返还</li>
+            </ul>
+            <button type="button" class="btn-primary tier-cta tactile-press" data-select-plan="创作加速包">立即加购</button>
+          </article>
+
+          <article class="tier-col" data-spotlight>
+            <div class="tier-head">
+              <div class="tier-title-row">
+                <h3>制片厂算力包</h3>
+                <span class="tier-tag">赠 25%</span>
+              </div>
+              <div class="tier-price-row">
+                <span class="price-figure tabular-nums">$199</span>
+                <span class="price-unit">/次</span>
+              </div>
+              <div class="tier-note tabular-nums">共得 25,000 © · 赠送 5,000 ©</div>
+            </div>
+            <div class="tier-quota tabular-nums">
+              <span class="quota-label">到账额度</span>
+              <strong>20,000 © + 5,000 © 赠</strong>
+            </div>
+            <ul class="tier-list">
+              <li>最高 12 路极速并发渲染</li>
+              <li>团队多席位共享与对公发票</li>
+            </ul>
+            <button type="button" class="btn-subtle tier-cta tactile-press" data-select-plan="制片厂算力包">立即加购</button>
+          </article>
+        </div>
+
+        <div id="pricingPanelEnterprise" class="enterprise-strip hairline-panel" hidden>
+          <div class="ent-main">
+            <span class="status-dot-label" data-status="audio">Enterprise · 影视与品牌团队定制</span>
+            <h3 class="ent-title">独享高并发算力集群与 SOC2 零留存安全网关</h3>
+            <div class="ent-metrics tabular-nums">
+              <span><strong>50+ 并发</strong> 独享节点</span>
+              <span><strong>零留存</strong> 素材隔离</span>
+              <span><strong>专属 MCP</strong> 内网直连</span>
+            </div>
+          </div>
+          <button type="button" class="btn-primary tactile-press" data-select-plan="Enterprise 企业定制">预约架构师演示</button>
+        </div>
+
+        <div class="ledger-block">
+          <div class="ledger-head">
+            <div class="ledger-title-group">
+              <h3>模型单价一览</h3>
+              <span class="ledger-sub">精确按秒 / 按张 / 按首计费</span>
+            </div>
+            <div class="seg-track" id="ratesTabTrack" role="tablist" aria-label="模型单价类别">
+              <button type="button" class="seg-tab is-active" role="tab" aria-selected="true" data-rate-cat="video">视频</button>
+              <button type="button" class="seg-tab" role="tab" aria-selected="false" data-rate-cat="image">图像</button>
+              <button type="button" class="seg-tab" role="tab" aria-selected="false" data-rate-cat="audio">音频</button>
+            </div>
+          </div>
+
+          <div class="rates-list-shell">
+            <div class="rates-col-head" aria-hidden="true">
+              <span>模型 &amp; 规格</span>
+              <span class="col-starter">Starter</span>
+              <span class="col-standard">Standard</span>
+              <span class="col-advanced">Advanced</span>
+              <span class="col-action">试用</span>
+            </div>
+            <div id="ratesAnimatedList" class="rates-animated-list" aria-label="模型透明单价列表"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">Renoise AI</span>
+        <span class="footer-legal">© 2026 Renoise AI · 粤ICP备2025410626号-5</span>
+      </div>
+      <div class="footer-links">
+        <a href="#discover">首页</a>
+        <a href="#capabilities">核心功能</a>
+        <a href="#community">创作者社区</a>
+        <a href="#trends">热门趋势</a>
+        <a href="#pricing">定价</a>
+      </div>
+      <span class="status-dot-label status-dot-label--pulse" data-status="live">44+ 节点正常 · 99.98% SLA</span>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: OPEN PROJECT LIGHTBOX -->
+  <div id="videoLightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="modal-dialog modal-lightbox hairline-panel">
+      <div class="modal-bar">
+        <div class="modal-bar-left">
+          <span class="status-dot-label" data-status="amber" id="lightboxTagDot">大赛一等奖 · $5,000</span>
+          <span class="tabular-nums modal-counter" id="lightboxIndexLabel">1 / 8</span>
+        </div>
+        <div class="modal-bar-right">
+          <button type="button" class="btn-subtle btn-xs tactile-press" id="lightboxPrevBtn" aria-label="上一部作品">‹ 上一部</button>
+          <button type="button" class="btn-subtle btn-xs tactile-press" id="lightboxNextBtn" aria-label="下一部作品">下一部 ›</button>
+          <button type="button" class="btn-subtle btn-xs" id="closeLightboxBtn" aria-label="关闭播放器">✕</button>
+        </div>
+      </div>
+
+      <div class="lightbox-body" id="lightboxBody">
+        <div class="lightbox-media theme-dark is-playing" id="lightboxMedia">
+          <video id="lightboxVideo" class="lightbox-video" autoplay muted loop playsinline preload="auto" hidden></video>
+          <img id="lightboxImg" src="./assets/community-silicon.png" alt="社区作品预览" />
+          <div class="spotlight-scrim" aria-hidden="true"></div>
+          <div class="lightbox-hud">
+            <button type="button" class="stage-btn tactile-press" id="lightboxPlayBtn" aria-label="播放或暂停">❚❚</button>
+            <div class="hud-track" id="lightboxTimelineBar" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="24" tabindex="0">
+              <div class="hud-track-fill" id="lightboxTimelineFill"></div>
+            </div>
+            <span class="hud-timecode tabular-nums" id="lightboxTimeLabel">00:24 / 01:42</span>
+          </div>
+        </div>
+
+        <div class="lightbox-aside">
+          <div class="lightbox-meta-head">
+            <div>
+              <h3 class="lightbox-title" id="lightboxTitle">SILICON LOVE</h3>
+              <div class="lightbox-sub" id="lightboxCreatorLine">Mr dejie · 12,840 播放</div>
+            </div>
+            <button type="button" class="btn-subtle btn-xs tactile-press" id="lightboxUpvoteBtn" aria-label="点赞作品">
+              <span class="heart-glyph">♡</span>
+              <span class="tabular-nums" id="lightboxUpvoteCount">1,920</span>
+            </button>
+          </div>
+
+          <div class="lightbox-specs-line">
+            <span class="status-dot-label" data-status="day0" id="lightboxModelLabel">HappyWan</span>
+            <span class="tabular-nums" id="lightboxSpecLabel">16:9 · 4K HDR</span>
+          </div>
+
+          <div class="lightbox-prompt-slot hairline-slot">
+            <div class="prompt-slot-head">
+              <span>创作提示词 Prompt</span>
+              <button type="button" class="btn-inline-clear" id="copyLightboxPromptBtn">复制</button>
+            </div>
+            <p class="prompt-slot-body" id="lightboxPrompt"></p>
+          </div>
+
+          <button type="button" class="btn-primary tactile-press" id="remixVideoBtn">一键做同款</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: UPLOAD VIDEO MODAL (Honest Disabled Submit) -->
+  <div id="uploadVideoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle" hidden>
+    <div class="modal-dialog modal-upload hairline-panel">
+      <div class="modal-bar">
+        <div class="modal-bar-left">
+          <span class="status-dot-label" data-status="day0">社区投稿</span>
+          <h3 id="uploadModalTitle" class="modal-title-inline">上传我的视频作品</h3>
+        </div>
+        <button type="button" class="btn-subtle btn-xs" id="closeUploadModalBtn" aria-label="关闭上传弹窗">✕</button>
+      </div>
+
+      <form id="uploadVideoForm" class="upload-form" novalidate>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="uploadTitleInput">作品标题 *</label>
+            <input type="text" id="uploadTitleInput" class="form-input hairline-slot" required maxlength="48" placeholder="例：雨夜东京霓虹短片" />
+          </div>
+          <div class="form-field">
+            <label for="uploadCreatorInput">创作者署名</label>
+            <input type="text" id="uploadCreatorInput" class="form-input hairline-slot" maxlength="24" value="流光造物室" placeholder="你的昵称" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="uploadCategorySelect">分类</label>
+            <select id="uploadCategorySelect" class="form-input hairline-slot">
+              <option value="film">电影短片</option>
+              <option value="ad">产品广告</option>
+              <option value="anime">动漫番剧</option>
+              <option value="creative">创意整活</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="uploadModelSelect">主要模型</label>
+            <select id="uploadModelSelect" class="form-input hairline-slot">
+              <option value="HappyWan">HappyWan</option>
+              <option value="MAGI-2">MAGI-2</option>
+              <option value="Seedance 2.5 Flash">Seedance 2.5 Flash</option>
+              <option value="Seedream 5.5">Seedream 5.5</option>
+              <option value="Seed Audio 1.5">Seed Audio 1.5</option>
+              <option value="Anime Atelier 23">Anime Atelier 23</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="uploadPromptInput">创作提示词 Prompt *</label>
+          <textarea id="uploadPromptInput" class="form-input hairline-slot" required rows="3" placeholder="分享你的镜头语言或提示词，发布后支持社区一键做同款…"></textarea>
+        </div>
+
+        <div class="form-field">
+          <label>封面帧</label>
+          <div class="cover-grid" id="coverPickerGrid">
+            <button type="button" class="cover-opt is-selected" data-cover="./assets/hero-cinema.png">
+              <img src="./assets/hero-cinema.png" alt="电影片场封面" />
+            </button>
+            <button type="button" class="cover-opt" data-cover="./assets/model-magi2.png">
+              <img src="./assets/model-magi2.png" alt="动作物理封面" />
+            </button>
+            <button type="button" class="cover-opt" data-cover="./assets/studio-anime.png">
+              <img src="./assets/studio-anime.png" alt="日落电车封面" />
+            </button>
+            <button type="button" class="cover-opt" data-cover="./assets/community-luxury.png">
+              <img src="./assets/community-luxury.png" alt="黑金广告封面" />
+            </button>
+            <label class="cover-file-opt hairline-slot" for="uploadLocalFile">
+              <input type="file" id="uploadLocalFile" accept="image/*,video/*" hidden />
+              <span id="uploadFileStatusLabel">＋ 本地</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="upload-actions">
+          <span class="upload-hint" id="uploadValidationHint">填写标题与提示词后可发布</span>
+          <div class="upload-btns">
+            <button type="button" class="btn-subtle" id="cancelUploadBtn">取消</button>
+            <span class="is-disabled-host" id="uploadSubmitHost">
+              <button type="submit" id="submitUploadBtn" class="btn-primary tactile-press" disabled>发布至片场</button>
+            </span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CREATOR PROGRAM MODAL (Renoise 创作者计划) -->
+  <div id="creatorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="creatorModalTitle" hidden>
+    <div class="modal-dialog modal-program hairline-panel">
+      <div class="modal-bar">
+        <div class="modal-bar-left">
+          <span class="status-dot-label status-dot-label--pulse" data-status="amber">创作者计划</span>
+          <h3 id="creatorModalTitle" class="modal-title-inline">Renoise 创作者扶持与大赛通道</h3>
+        </div>
+        <button type="button" class="btn-subtle btn-xs" id="closeCreatorModalBtn" aria-label="关闭创作者计划弹窗">✕</button>
+      </div>
+
+      <div class="program-modal-body">
+        <div class="program-stats-3">
+          <div class="program-stat">
+            <strong class="mono-num">$8,500</strong>
+            <span>Contra 创作大赛 · 冠军 $5,000</span>
+          </div>
+          <div class="program-stat">
+            <strong class="mono-num">50,000 ©/月</strong>
+            <span>认证创作者 Day-0 内测算力扶持</span>
+          </div>
+          <div class="program-stat">
+            <strong class="mono-num">44+ 模型</strong>
+            <span>全球 SOTA 新引擎抢先体验席位</span>
+          </div>
+        </div>
+
+        <div class="program-rows">
+          <div class="program-row">
+            <span class="status-dot-label" data-status="amber">Contra $8,500 创作大赛</span>
+            <p>投稿原创 AI 短片角逐总奖池 $8,500（冠军 $5,000 · 亚军 $2,500），获奖作品永久置顶社区发现流展映。</p>
+          </div>
+          <div class="program-row">
+            <span class="status-dot-label" data-status="day0">50,000 ©/月 Day-0 内测算力</span>
+            <p>通过认证的导演、动画师与视觉创作者，每月自动发放 50,000 © 全站通用算力与前沿模型 0 时差测试资格。</p>
+          </div>
+          <div class="program-row">
+            <span class="status-dot-label" data-status="emerald">开源片场首页曝光与商业委托</span>
+            <p>开放工作流与 Prompt 复刻直通 Renoise 首页推荐，优先对接品牌 4K TVC、短剧与数字人口播商业制作委托。</p>
+          </div>
+        </div>
+
+        <div class="program-actions">
+          <span class="program-footnote">支持个人创作者、独立导演与工作室即时加入</span>
+          <div class="upload-btns">
+            <button type="button" class="btn-subtle tactile-press" id="creatorJumpCommunityBtn">浏览社区获奖样片</button>
+            <button type="button" class="btn-primary tactile-press" id="creatorOpenUploadBtn">立即投稿参赛</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: AFFILIATE PROGRAM MODAL (Renoise 推广返佣计划) -->
+  <div id="affiliateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="affiliateModalTitle" hidden>
+    <div class="modal-dialog modal-program hairline-panel">
+      <div class="modal-bar">
+        <div class="modal-bar-left">
+          <span class="status-dot-label status-dot-label--pulse" data-status="emerald">推广计划</span>
+          <h3 id="affiliateModalTitle" class="modal-title-inline">Renoise 推广返佣计划 · 最高 30% 长期收益</h3>
+        </div>
+        <button type="button" class="btn-subtle btn-xs" id="closeAffiliateModalBtn" aria-label="关闭推广计划弹窗">✕</button>
+      </div>
+
+      <div class="program-modal-body">
+        <div class="program-link-block">
+          <span class="program-sub-label">专属推广邀请链接（支持现金提现或 1:1.2 兑换通用积分）</span>
+          <div class="mcp-inline-bar hairline-slot">
+            <code class="mcp-url" id="affiliateLinkCode">https://renoise.tv/invite/creator-2026</code>
+            <button type="button" class="btn-tonal tactile-press" id="copyAffiliateInlineBtn">复制链接</button>
+          </div>
+        </div>
+
+        <div class="program-table-wrap">
+          <table class="ledger-table program-table">
+            <thead>
+              <tr>
+                <th>合作等级</th>
+                <th>达标条件</th>
+                <th>返佣比例</th>
+                <th>结算权益</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>个人推广</strong></td>
+                <td>邀请 1–19 位付费订阅</td>
+                <td class="ledger-adv tabular-nums">20%</td>
+                <td>现金 / 积分双选 · 12 个月循环</td>
+              </tr>
+              <tr>
+                <td><strong>KOL / 社区主理人</strong></td>
+                <td>邀请 20–99 位付费订阅</td>
+                <td class="ledger-adv tabular-nums">25%</td>
+                <td>专属 2.1 折码 · 优先 T+7 结佣</td>
+              </tr>
+              <tr>
+                <td><strong>机构 / MCN</strong></td>
+                <td>邀请 100+ 位付费订阅</td>
+                <td class="ledger-adv tabular-nums">30%</td>
+                <td>长期阶梯返佣 · 定制联合活动</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="program-actions">
+          <span class="program-footnote">Cookie 90 天有效 · 全站订阅与积分包订单均计入返佣</span>
+          <div class="upload-btns">
+            <button type="button" class="btn-subtle tactile-press" id="affiliateJumpPricingBtn">查看订阅方案</button>
+            <button type="button" class="btn-primary tactile-press" id="copyAffiliatePrimaryBtn">复制推广链接</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: RENOISE MCP MODAL -->
+  <div id="mcpModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mcpModalTitle" hidden>
+    <div class="modal-dialog modal-program hairline-panel">
+      <div class="modal-bar">
+        <div class="modal-bar-left">
+          <span class="status-dot-label status-dot-label--pulse" data-status="audio">MCP 开放协议</span>
+          <h3 id="mcpModalTitle" class="modal-title-inline">Renoise Model Context Protocol</h3>
+        </div>
+        <button type="button" class="btn-subtle btn-xs" id="closeMcpModalBtn" aria-label="关闭 MCP 弹窗">✕</button>
+      </div>
+
+      <div class="program-modal-body">
+        <div class="program-link-block">
+          <span class="program-sub-label">公共 MCP 接入端点（直接赋能 AI Agent 自动调用 44+ 音视频模型）</span>
+          <div class="mcp-inline-bar hairline-slot">
+            <code class="mcp-url" id="mcpModalUrlCode">https://renoise.tv/api/public/mcp</code>
+            <button type="button" class="btn-tonal tactile-press" id="mcpModalCopyUrlBtn">复制端点</button>
+          </div>
+        </div>
+
+        <div class="mcp-agent-badges" aria-label="已验证支持的 AI Agent 客户端">
+          <span class="tonal-chip tonal-vermilion">Claude Code</span>
+          <span class="tonal-chip tonal-indigo">Antigravity</span>
+          <span class="tonal-chip tonal-emerald">Codex</span>
+          <span class="tonal-chip tonal-slate">任意 Agent</span>
+        </div>
+
+        <div class="mcp-json-block hairline-slot">
+          <div class="mcp-json-head">
+            <span class="mono-num">mcp_config.json</span>
+            <button type="button" class="btn-inline-clear" id="mcpModalCopyJsonBtn">复制 JSON</button>
+          </div>
+          <pre class="mcp-json-code mono-num" id="mcpModalJsonCode">{
+  "mcpServers": {
+    "renoise": {
+      "url": "https://renoise.tv/api/public/mcp"
+    }
+  }
+}</pre>
+        </div>
+
+        <div class="program-actions">
+          <span class="program-footnote">支持文生视频、首尾帧、透明图精编与多轨配音全链路编排</span>
+          <div class="upload-btns">
+            <button type="button" class="btn-primary tactile-press" id="mcpModalJumpCapBtn">在便当盒查看 MCP 能力 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiet Fixed Bottom-Right Halftone & Entrance Motion Popover (Hidden by Default) -->
+  <div class="halftone-corner-wrap" id="halftoneCornerWrap">
+    <button
+      type="button"
+      id="halftoneMenuTrigger"
+      class="halftone-corner-btn tactile-press"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="halftonePopover"
+    >
+      <span class="status-dot-label" data-status="day0">背景显影</span>
+      <span class="caret-glyph" aria-hidden="true">▾</span>
+    </button>
+
+    <div id="halftonePopover" class="halftone-popover" role="dialog" aria-label="全页半色调显影参数调节" aria-hidden="true" inert>
+      <div class="ht-pop-head">
+        <span class="status-dot-label" data-status="day0">Halftone Reveal</span>
+        <button type="button" class="btn-inline-clear" id="htResetBtn">重置默认</button>
+      </div>
+
+      <div class="ht-pop-group">
+        <span class="ht-label">色彩模式</span>
+        <div class="seg-track ht-seg-track" id="htModeTrack">
+          <button type="button" class="seg-tab is-active" data-ht-mode="mono">单墨</button>
+          <button type="button" class="seg-tab" data-ht-mode="duotone">双色</button>
+          <button type="button" class="seg-tab" data-ht-mode="color">全彩</button>
+        </div>
+      </div>
+
+      <div class="ht-pop-group">
+        <span class="ht-label">网点形态</span>
+        <div class="seg-track ht-seg-track" id="htShapeTrack">
+          <button type="button" class="seg-tab is-active" data-ht-shape="dot">圆点</button>
+          <button type="button" class="seg-tab" data-ht-shape="square">方点</button>
+          <button type="button" class="seg-tab" data-ht-shape="diamond">菱形</button>
+          <button type="button" class="seg-tab" data-ht-shape="line">线纹</button>
+        </div>
+      </div>
+
+      <div class="ht-slider-row">
+        <span class="ht-label">显影浓度</span>
+        <input type="range" id="htRevealOpacity" min="0.06" max="0.80" step="0.02" value="0.28" aria-label="对比度与显影浓度" />
+        <strong class="mono-num" id="htRevealOpacityVal">28%</strong>
+      </div>
+
+      <div class="ht-slider-row">
+        <span class="ht-label">网点间距</span>
+        <input type="range" id="htCellSize" min="10" max="36" step="1" value="24" aria-label="网点间距" />
+        <strong class="mono-num" id="htCellSizeVal">24px</strong>
+      </div>
+
+      <div class="ht-slider-row">
+        <span class="ht-label">显影半径</span>
+        <input type="range" id="htRadius" min="80" max="280" step="5" value="170" aria-label="显影半径" />
+        <strong class="mono-num" id="htRadiusVal">170px</strong>
+      </div>
+
+      <div class="ht-slider-row">
+        <span class="ht-label">显影余韵</span>
+        <input type="range" id="htLinger" min="0.3" max="2.5" step="0.1" value="1.2" aria-label="显影余韵" />
+        <strong class="mono-num" id="htLingerVal">1.2s</strong>
+      </div>
+
+      <div class="ht-pop-foot">
+        <label class="ht-check-label">
+          <input type="checkbox" id="htBurstToggle" checked />
+          <span>点击涟漪</span>
+        </label>
+        <div class="ht-pop-actions">
+          <button type="button" class="btn-subtle btn-xs tactile-press" id="htReplayAnimBtn">重播入场动效</button>
+          <button type="button" class="btn-tonal btn-xs tactile-press" id="htTriggerBurstBtn">触发涟漪</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./shared/motion-engine.js" defer></script>
+  <script src="./shared/halftone-reveal.js" defer></script>
+  <script src="./shared/animated-content.js" defer></script>
+  <script src="./shared/magic-bento.js" defer></script>
+  <script src="./shared/roller-counter.js" defer></script>
+  <script src="./shared/voice-pill.js" defer></script>
+  <script src="./shared/card-nav.js" defer></script>
+  <script src="./shared/animated-list.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

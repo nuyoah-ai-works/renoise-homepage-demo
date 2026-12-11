@@ -1,0 +1,658 @@
+/* ==========================================================================
+   Renoise v2 — Unified Design Grammar & Motion Tokens
+   Shared across Scheme 1 (Obsidian Cinema), Scheme 2 (Alabaster Editorial),
+   and Scheme 3 (Chromatic Atelier).
+
+   Synthesized from:
+   - Nuyoah Desk DESIGN_SYSTEM.md & tokens.css (restraint, hairlines, tabular nums)
+   - Nuyoah Desk motion-glider / motion-spring-list / motion-magnetic
+   - Local React Bits (rubber-segment, glide-select, spotlight-card,
+     animated-content, magnet, count-up, scrub-field)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Unified Small Crisp Radii (Architectural Restraint — NO 20px+/999px pills)
+     ------------------------------------------------------------------------ */
+  --radius-xs: 4px;      /* inline chips, tonal tags, kbd hints, micro badges */
+  --radius-sm: 6px;      /* buttons, inputs, tabs, sliding thumbs, controls */
+  --radius-md: 8px;      /* cards, panels, media frames, dropdown menus */
+  --radius-lg: 10px;     /* hero shells, composers, primary dialogs, stages */
+
+  /* Concentric track/thumb pairing (thumb = track - inset) */
+  --radius-track: 8px;
+  --radius-thumb: 6px;
+  --radius-inset: 2px;
+
+  /* ------------------------------------------------------------------------
+     2. Typography Stack & Tabular Discipline
+     ------------------------------------------------------------------------ */
+  --rm-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+  --rm-font-serif: "New York", "Iowan Old Style", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --rm-font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* ------------------------------------------------------------------------
+     3. Motion Curves & Durations (Tuned from Nuyoah Desk + React Bits)
+     ------------------------------------------------------------------------ */
+  /* React Bits RubberSegment & GlideSelect signature exponential-out settle */
+  --ease-silky: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Nuyoah Desk AppleGlider & React Bits AnimatedContent expo sweep */
+  --ease-wipe: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Nuyoah Desk macOS segmented slider glide */
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Restrained tactile spring settle (zero cartoonish bounce) */
+  --ease-spring-out: cubic-bezier(0.34, 1.32, 0.64, 1);
+  /* Clean accelerated exit */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --dur-instant: 110ms;  /* micro color / press transitions */
+  --dur-fast: 160ms;     /* tab hover, press settle, micro feedback */
+  --dur-base: 240ms;     /* sliding indicator, dropdown glide, standard UI */
+  --dur-wipe: 340ms;     /* directional clip-path erase/wipe swap */
+  --dur-reveal: 440ms;   /* subtle viewport scroll reveal */
+  --dur-count: 420ms;    /* rAF numeric count transition */
+  --stagger-step: 45ms;  /* clamped sequential stagger step */
+
+  /* ------------------------------------------------------------------------
+     4. Default Polarity: Dark Surfaces, Hairlines & Inks
+        (Applied on :root and [data-theme="dark"] / .theme-dark)
+     ------------------------------------------------------------------------ */
+  --surface-0: #090B10;                    /* ground canvas */
+  --surface-1: #11141C;                    /* elevated flat panel (1px hairline) */
+  --surface-2: #181C27;                    /* recessed inner slot (ZERO border) */
+  --surface-hover: rgba(255, 255, 255, 0.045);
+  --surface-active: rgba(255, 255, 255, 0.085);
+  --surface-glass: rgba(15, 18, 26, 0.80);
+  --surface-glass-strong: rgba(18, 22, 32, 0.92);
+
+  --hairline-subtle: rgba(255, 255, 255, 0.05);
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+
+  --ink-1: #F4F6FA;                        /* primary titles & key figures */
+  --ink-2: #B9C1D2;                        /* body copy & controls */
+  --ink-3: #7E879C;                        /* metadata & unselected labels */
+  --ink-4: #565F73;                        /* quiet hints & timestamps */
+
+  /* Sliding tab thumb defaults (Dark) */
+  --tab-track-bg: var(--surface-2);
+  --tab-thumb-bg: rgba(255, 255, 255, 0.10);
+  --tab-thumb-border: rgba(255, 255, 255, 0.14);
+  --tab-underline-color: var(--tone-vermilion-dot);
+
+  /* Hairline spotlight defaults (Dark — whisper subtle, zero neon) */
+  --spotlight-color: #FFFFFF;
+  --spotlight-edge-alpha: 0.30;
+  --spotlight-fill-alpha: 0.055;
+
+  /* Honest Disabled State (Dark — flat neutral gray, zero shadow/glow) */
+  --disabled-bg: #171A22;
+  --disabled-ink: #575E6E;
+  --disabled-border: rgba(255, 255, 255, 0.06);
+
+  /* Same-Hue Tonal Scales (Dark Polarity: soft low-alpha tint + luminous same-hue ink) */
+  --tone-vermilion-bg: rgba(255, 92, 56, 0.13);
+  --tone-vermilion-ink: #FFB3A1;
+  --tone-vermilion-border: rgba(255, 92, 56, 0.24);
+  --tone-vermilion-dot: #FF6B4A;
+  --tone-vermilion-solid: #E84A27;
+
+  --tone-slate-bg: rgba(148, 168, 209, 0.12);
+  --tone-slate-ink: #CFD9F0;
+  --tone-slate-border: rgba(148, 168, 209, 0.22);
+  --tone-slate-dot: #94A8D1;
+  --tone-slate-solid: #6C82B0;
+
+  --tone-emerald-bg: rgba(52, 211, 153, 0.12);
+  --tone-emerald-ink: #8EECC8;
+  --tone-emerald-border: rgba(52, 211, 153, 0.22);
+  --tone-emerald-dot: #34D399;
+  --tone-emerald-solid: #10B981;
+
+  --tone-amber-bg: rgba(245, 179, 86, 0.13);
+  --tone-amber-ink: #FBD69F;
+  --tone-amber-border: rgba(245, 179, 86, 0.24);
+  --tone-amber-dot: #F5B356;
+  --tone-amber-solid: #D9912E;
+
+  --tone-indigo-bg: rgba(139, 138, 245, 0.14);
+  --tone-indigo-ink: #CCCBFF;
+  --tone-indigo-border: rgba(139, 138, 245, 0.25);
+  --tone-indigo-dot: #9493FA;
+  --tone-indigo-solid: #6D6BE8;
+
+  --tone-crimson-bg: rgba(248, 113, 129, 0.13);
+  --tone-crimson-ink: #FFB5BF;
+  --tone-crimson-border: rgba(248, 113, 129, 0.24);
+  --tone-crimson-dot: #F87181;
+  --tone-crimson-solid: #DC3F54;
+}
+
+/* --------------------------------------------------------------------------
+   Light Polarity Override ([data-theme="light"] / .theme-light)
+   -------------------------------------------------------------------------- */
+[data-theme="light"],
+.theme-light {
+  --surface-0: #F6F5F1;                    /* warm architectural ground */
+  --surface-1: #FFFFFF;                    /* crisp paper panel (1px hairline) */
+  --surface-2: #EEEDE7;                    /* recessed inner slot (ZERO border) */
+  --surface-hover: rgba(20, 22, 28, 0.036);
+  --surface-active: rgba(20, 22, 28, 0.072);
+  --surface-glass: rgba(255, 255, 255, 0.82);
+  --surface-glass-strong: rgba(255, 255, 255, 0.94);
+
+  --hairline-subtle: rgba(20, 22, 28, 0.05);
+  --hairline: rgba(20, 22, 28, 0.09);
+  --hairline-strong: rgba(20, 22, 28, 0.16);
+
+  --ink-1: #14161C;
+  --ink-2: #3E424F;
+  --ink-3: #686D7C;
+  --ink-4: #8E93A2;
+
+  /* Sliding tab thumb defaults (Light) */
+  --tab-track-bg: var(--surface-2);
+  --tab-thumb-bg: #FFFFFF;
+  --tab-thumb-border: rgba(20, 22, 28, 0.09);
+  --tab-underline-color: var(--tone-vermilion-dot);
+
+  /* Hairline spotlight defaults (Light — crisp subtle ink edge, zero haze) */
+  --spotlight-color: #14161C;
+  --spotlight-edge-alpha: 0.24;
+  --spotlight-fill-alpha: 0.032;
+
+  /* Honest Disabled State (Light — flat neutral gray, zero shadow/glow) */
+  --disabled-bg: #EAEBE8;
+  --disabled-ink: #979BA6;
+  --disabled-border: rgba(20, 22, 28, 0.07);
+
+  /* Same-Hue Tonal Scales (Light Polarity: soft tint bg + deep same-hue ink) */
+  --tone-vermilion-bg: rgba(217, 63, 28, 0.09);
+  --tone-vermilion-ink: #9A260E;
+  --tone-vermilion-border: rgba(217, 63, 28, 0.20);
+  --tone-vermilion-dot: #D93F1C;
+  --tone-vermilion-solid: #D93F1C;
+
+  --tone-slate-bg: rgba(59, 71, 98, 0.08);
+  --tone-slate-ink: #2B354B;
+  --tone-slate-border: rgba(59, 71, 98, 0.17);
+  --tone-slate-dot: #4C5A7A;
+  --tone-slate-solid: #36415C;
+
+  --tone-emerald-bg: rgba(14, 138, 88, 0.09);
+  --tone-emerald-ink: #0B5E3C;
+  --tone-emerald-border: rgba(14, 138, 88, 0.20);
+  --tone-emerald-dot: #0F9D63;
+  --tone-emerald-solid: #0E8A58;
+
+  --tone-amber-bg: rgba(196, 118, 18, 0.10);
+  --tone-amber-ink: #7A4507;
+  --tone-amber-border: rgba(196, 118, 18, 0.22);
+  --tone-amber-dot: #C47612;
+  --tone-amber-solid: #B56B0E;
+
+  --tone-indigo-bg: rgba(74, 72, 168, 0.09);
+  --tone-indigo-ink: #312F76;
+  --tone-indigo-border: rgba(74, 72, 168, 0.20);
+  --tone-indigo-dot: #514EC2;
+  --tone-indigo-solid: #4542AD;
+
+  --tone-crimson-bg: rgba(196, 43, 62, 0.09);
+  --tone-crimson-ink: #8A1827;
+  --tone-crimson-border: rgba(196, 43, 62, 0.20);
+  --tone-crimson-dot: #C42B3E;
+  --tone-crimson-solid: #B52436;
+}
+
+/* Explicit Dark Polarity scope (for nested dark regions inside light pages) */
+[data-theme="dark"],
+.theme-dark {
+  --surface-0: #090B10;
+  --surface-1: #11141C;
+  --surface-2: #181C27;
+  --surface-hover: rgba(255, 255, 255, 0.045);
+  --surface-active: rgba(255, 255, 255, 0.085);
+  --surface-glass: rgba(15, 18, 26, 0.80);
+  --surface-glass-strong: rgba(18, 22, 32, 0.92);
+  --hairline-subtle: rgba(255, 255, 255, 0.05);
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --ink-1: #F4F6FA;
+  --ink-2: #B9C1D2;
+  --ink-3: #7E879C;
+  --ink-4: #565F73;
+  --tab-track-bg: var(--surface-2);
+  --tab-thumb-bg: rgba(255, 255, 255, 0.10);
+  --tab-thumb-border: rgba(255, 255, 255, 0.14);
+  --spotlight-color: #FFFFFF;
+  --spotlight-edge-alpha: 0.30;
+  --spotlight-fill-alpha: 0.055;
+  --disabled-bg: #171A22;
+  --disabled-ink: #575E6E;
+  --disabled-border: rgba(255, 255, 255, 0.06);
+  --tone-vermilion-bg: rgba(255, 92, 56, 0.13);
+  --tone-vermilion-ink: #FFB3A1;
+  --tone-vermilion-border: rgba(255, 92, 56, 0.24);
+  --tone-vermilion-dot: #FF6B4A;
+  --tone-vermilion-solid: #E84A27;
+  --tone-slate-bg: rgba(148, 168, 209, 0.12);
+  --tone-slate-ink: #CFD9F0;
+  --tone-slate-border: rgba(148, 168, 209, 0.22);
+  --tone-slate-dot: #94A8D1;
+  --tone-slate-solid: #6C82B0;
+  --tone-emerald-bg: rgba(52, 211, 153, 0.12);
+  --tone-emerald-ink: #8EECC8;
+  --tone-emerald-border: rgba(52, 211, 153, 0.22);
+  --tone-emerald-dot: #34D399;
+  --tone-emerald-solid: #10B981;
+  --tone-amber-bg: rgba(245, 179, 86, 0.13);
+  --tone-amber-ink: #FBD69F;
+  --tone-amber-border: rgba(245, 179, 86, 0.24);
+  --tone-amber-dot: #F5B356;
+  --tone-amber-solid: #D9912E;
+  --tone-indigo-bg: rgba(139, 138, 245, 0.14);
+  --tone-indigo-ink: #CCCBFF;
+  --tone-indigo-border: rgba(139, 138, 245, 0.25);
+  --tone-indigo-dot: #9493FA;
+  --tone-indigo-solid: #6D6BE8;
+  --tone-crimson-bg: rgba(248, 113, 129, 0.13);
+  --tone-crimson-ink: #FFB5BF;
+  --tone-crimson-border: rgba(248, 113, 129, 0.24);
+  --tone-crimson-dot: #F87181;
+  --tone-crimson-solid: #DC3F54;
+}
+
+/* ==========================================================================
+   5. Flat Surface Elevation & Anti-Card-in-Card Structural Utilities
+   ========================================================================== */
+.surface-0 {
+  background-color: var(--surface-0);
+}
+
+.surface-1 {
+  background-color: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+}
+
+.surface-2 {
+  background-color: var(--surface-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+/* Enforce flat hierarchy: recessed slots inside panels never carry nested borders */
+.surface-1 .surface-2,
+.hairline-panel .hairline-slot {
+  border: 0;
+  box-shadow: none;
+}
+
+.hairline-panel {
+  background-color: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+}
+
+.hairline-slot {
+  background-color: var(--surface-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.hairline-divider {
+  display: block;
+  width: 100%;
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background-color: var(--hairline);
+}
+
+.hairline-divider--vertical {
+  width: 1px;
+  height: auto;
+  align-self: stretch;
+}
+
+/* ==========================================================================
+   6. Same-Hue Tonal Chip Primitives (同色明暗阶)
+   ========================================================================== */
+.tonal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.tonal-vermilion {
+  background-color: var(--tone-vermilion-bg);
+  color: var(--tone-vermilion-ink);
+  border-color: var(--tone-vermilion-border);
+}
+
+.tonal-slate {
+  background-color: var(--tone-slate-bg);
+  color: var(--tone-slate-ink);
+  border-color: var(--tone-slate-border);
+}
+
+.tonal-emerald {
+  background-color: var(--tone-emerald-bg);
+  color: var(--tone-emerald-ink);
+  border-color: var(--tone-emerald-border);
+}
+
+.tonal-amber {
+  background-color: var(--tone-amber-bg);
+  color: var(--tone-amber-ink);
+  border-color: var(--tone-amber-border);
+}
+
+.tonal-indigo {
+  background-color: var(--tone-indigo-bg);
+  color: var(--tone-indigo-ink);
+  border-color: var(--tone-indigo-border);
+}
+
+.tonal-crimson {
+  background-color: var(--tone-crimson-bg);
+  color: var(--tone-crimson-ink);
+  border-color: var(--tone-crimson-border);
+}
+
+/* ==========================================================================
+   7. Status Indicator Dot Primitive (状态指示点 — 6px dot + neutral ink)
+   ========================================================================== */
+.status-dot-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  --status-dot-color: var(--ink-4);
+}
+
+/* Shorthand mode: <span class="status-dot-label" data-status="live">已上线</span> */
+.status-dot-label[data-status]::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--status-dot-color);
+}
+
+/* Suppress shorthand ::before when an explicit .status-dot-label__dot child is present */
+.status-dot-label:has(.status-dot-label__dot)::before {
+  display: none;
+}
+
+/* Explicit dot element mode: <span class="status-dot-label"><span class="status-dot-label__dot"></span>已上线</span> */
+.status-dot-label__dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--status-dot-color);
+}
+
+.status-dot-label[data-status="live"],
+.status-dot-label[data-status="ready"],
+.status-dot-label[data-status="emerald"] {
+  --status-dot-color: var(--tone-emerald-dot);
+}
+
+.status-dot-label[data-status="day0"],
+.status-dot-label[data-status="vermilion"],
+.status-dot-label[data-status="hot"] {
+  --status-dot-color: var(--tone-vermilion-dot);
+}
+
+.status-dot-label[data-status="busy"],
+.status-dot-label[data-status="warning"],
+.status-dot-label[data-status="amber"] {
+  --status-dot-color: var(--tone-amber-dot);
+}
+
+.status-dot-label[data-status="audio"],
+.status-dot-label[data-status="indigo"],
+.status-dot-label[data-status="beta"] {
+  --status-dot-color: var(--tone-indigo-dot);
+}
+
+.status-dot-label[data-status="error"],
+.status-dot-label[data-status="crimson"] {
+  --status-dot-color: var(--tone-crimson-dot);
+}
+
+.status-dot-label[data-status="idle"],
+.status-dot-label[data-status="slate"] {
+  --status-dot-color: var(--tone-slate-dot);
+}
+
+/* Optional calm breathing pulse (opacity only — NEVER scaling or jumping) */
+.status-dot-label--pulse[data-status]::before,
+.status-dot-label--pulse .status-dot-label__dot {
+  animation: rm-dot-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes rm-dot-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.42; }
+}
+
+/* ==========================================================================
+   8. Honest Disabled States (禁用态 — Flat Neutral Gray, Zero Shadow/Glow)
+   ========================================================================== */
+.is-disabled,
+[disabled],
+:disabled,
+[aria-disabled="true"] {
+  background-color: var(--disabled-bg) !important;
+  background-image: none !important;
+  color: var(--disabled-ink) !important;
+  border-color: var(--disabled-border) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  translate: none !important;
+  opacity: 1 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+}
+
+.is-disabled::before,
+.is-disabled::after,
+[disabled]::before,
+[disabled]::after,
+[aria-disabled="true"]::before,
+[aria-disabled="true"]::after {
+  box-shadow: none !important;
+  opacity: 0.35;
+}
+
+/* Optional parent wrapper when showing a not-allowed hover cursor is desired */
+.is-disabled-host {
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   9. Typography & Tactile Micro-Interaction Primitives
+   ========================================================================== */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.tactile-press {
+  transition: transform var(--dur-fast) var(--ease-silky),
+              background-color var(--dur-instant) ease,
+              border-color var(--dur-instant) ease,
+              color var(--dur-instant) ease;
+}
+
+.tactile-press:not(.is-disabled):not([disabled]):not([aria-disabled="true"]):active {
+  transform: scale(0.975);
+}
+
+/* ==========================================================================
+   10. Motion Engine Companion Styles (Sliding Tabs, Wipe, Spotlight, Reveal)
+   ========================================================================== */
+
+/* --- Sliding Tab Indicator (initSlidingTabs) --- */
+[data-rm-tabs] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-rm-tabs] > *:not(.rm-tab-thumb) {
+  position: relative;
+  z-index: 1;
+}
+
+.rm-tab-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: var(--radius-thumb);
+  background-color: var(--tab-thumb-bg);
+  box-shadow: inset 0 0 0 1px var(--tab-thumb-border);
+  will-change: transform, width, height;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.rm-tab-thumb[data-rm-visible="true"] {
+  opacity: 1;
+}
+
+/* CSS-transition mode (when spring: false) */
+.rm-tab-thumb[data-rm-spring="false"][data-rm-ready="true"] {
+  transition:
+    transform var(--dur-base) var(--ease-apple),
+    width var(--dur-base) var(--ease-apple),
+    height var(--dur-base) var(--ease-apple),
+    opacity var(--dur-fast) ease;
+}
+
+/* Crisp 2px architectural underline variant */
+.rm-tab-thumb[data-rm-variant="underline"] {
+  border-radius: 1px;
+  background-color: var(--tab-underline-color);
+  box-shadow: none;
+}
+
+/* --- Directional Wipe Ghost Layer (wipeSwap) --- */
+.rm-wipe-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.rm-wipe-ghost {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  margin: 0;
+  overflow: hidden;
+  will-change: clip-path, transform, opacity;
+}
+
+/* --- Restrained Hairline Spotlight (initHairlineSpotlight) --- */
+[data-rm-spotlight] {
+  position: relative;
+  isolation: isolate;
+}
+
+.rm-spotlight-surface,
+.rm-spotlight-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity, background;
+}
+
+/* Paints directly above parent background & below card content inside isolation: isolate */
+.rm-spotlight-surface {
+  z-index: -1;
+}
+
+/* React Bits SpotlightCard XOR border-mask technique — illuminates ONLY the 1px perimeter */
+.rm-spotlight-edge {
+  z-index: 2;
+  padding: 1px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* --- Subtle Scroll Reveal (initScrollReveal) --- */
+[data-rm-reveal-armed="true"]:not([data-rm-revealed="true"]) {
+  opacity: 0;
+  transform: translate3d(0, var(--rm-reveal-y, 14px), 0);
+}
+
+[data-rm-reveal-armed="true"][data-rm-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity var(--dur-reveal) var(--ease-wipe) var(--rm-reveal-delay, 0ms),
+    transform var(--dur-reveal) var(--ease-wipe) var(--rm-reveal-delay, 0ms);
+}
+
+[data-rm-reveal-done="true"] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* ==========================================================================
+   11. Accessibility — Strict prefers-reduced-motion Support
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .status-dot-label--pulse[data-status]::before,
+  .status-dot-label--pulse .status-dot-label__dot {
+    animation: none;
+  }
+
+  .tactile-press,
+  .rm-tab-thumb,
+  [data-rm-reveal-armed="true"],
+  [data-rm-reveal-armed="true"][data-rm-revealed="true"] {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  [data-rm-reveal-armed="true"] {
+    opacity: 1 !important;
+  }
+
+  .rm-spotlight-surface,
+  .rm-spotlight-edge {
+    display: none !important;
+  }
+}
